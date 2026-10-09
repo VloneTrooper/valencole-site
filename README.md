@@ -19,6 +19,7 @@ assets/site.css                Shared shell: light/dark tokens, nav, home bento,
 assets/mode.js                 Light/dark toggle button (pair with the inline <head> script)
 valen-cole-resume.pdf          Resume, linked as "Resume" in every nav
 assets/aviva/*.jpg             Aviva Manual screenshots
+assets/pronto/*                Salesforce Ideathon screenshots
 favicon.svg
 
 src/                           SOURCE OF TRUTH for generated pages — see below
@@ -36,6 +37,7 @@ writing/ghana-roads/           Compliance Without Preservation
 
 projects/index.html            Projects index
 projects/aviva-manual/         Aviva Manual write-up
+projects/salesforce-ideathon/  Salesforce Ideathon write-up (2nd place, with Ethan Skinner)
 
 ops/index.html                 Your Ops Guy consultancy page — LIVE BUT UNLINKED.
                                Not in any nav; noindex. Send the URL directly.

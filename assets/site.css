@@ -156,4 +156,9 @@ footer a:hover, footer a:focus-visible { background: var(--hl); color: var(--hl-
 .shot figcaption { padding: .6rem .8rem; border-top: 1px solid var(--rule); font-family: var(--mono); font-size: .66rem;
                    letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .shot.narrow { max-width: 260px; }
+.shot.wide { grid-column: 1 / -1; }
+.shots.chat { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+.shots-head { margin: 2.6rem 0 0; font-stretch: 112%; font-weight: 700; font-size: 1.2em; }
+.shots-head + .shots { margin-top: .9rem; }
+.shots-head + .prose { margin-top: .6rem; }
 @media (max-width: 40rem) { .shots { grid-template-columns: 1fr; } }

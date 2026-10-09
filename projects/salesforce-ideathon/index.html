@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>Salesforce Ideathon — Valen Cole</title>
+<meta name="description" content="2nd place at the University of Utah’s Salesforce Ideathon: a Service Cloud and Agentforce build that treats the restaurant as a customer too.">
+<meta property="og:title" content="Salesforce Ideathon — Valen Cole">
+<meta property="og:description" content="2nd place at the University of Utah’s Salesforce Ideathon: a Service Cloud and Agentforce build that treats the restaurant as a customer too.">
+<meta property="og:type" content="article">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f4f3ee">
+<script>
+  (function () {
+    var m = null;
+    try { m = localStorage.getItem('vc-mode'); } catch (e) {}
+    if (m !== 'light' && m !== 'dark') {
+      m = (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    }
+    document.documentElement.setAttribute('data-mode', m);
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+
+<main class="page">
+  <div class="g" aria-hidden="true"></div>
+  <div class="p" aria-hidden="true"></div>
+
+  <nav aria-label="Main">
+    <a href="/" class="home">Valen Cole</a>
+    <a href="/projects/" aria-current="page">Projects</a>
+    <a href="/writing/">Writing</a>
+    <a href="/valen-cole-resume.pdf" download="Valen-Cole-Resume.pdf">Resume</a>
+    <a href="mailto:valen.a.d.c@gmail.com">Email</a>
+    <a href="https://www.linkedin.com/in/valencole/" target="_blank" rel="noopener">LinkedIn</a>
+    <button class="mode" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+      <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+        <circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/>
+      </svg>
+    </button>
+  </nav>
+
+  <header class="page-head">
+    <p class="hi">Ideathon &middot; Fall 2026 &middot; 2nd place</p>
+    <h1>Salesforce Ideathon</h1>
+    <p class="lede">Ethan Skinner and I took 2nd place, and $150 each, at the University of Utah’s Salesforce Ideathon with a support system for Pronto, a made-up food-delivery company, built overnight in Service Cloud and Agentforce.</p>
+  </header>
+
+  <section>
+    <div class="prose">
+      <h2>The idea</h2>
+      <p>Most teams built a better customer chatbot. We treated the restaurant as a customer too. Merchants get their own support site where a store manager can report a problem (“out of fries tonight”) in a few seconds. When customers start complaining about missing fries, the AI agent already knows: it checks for open reports at that storefront, tells the customer the restaurant flagged it, and offers a refund without asking for proof.</p>
+      <p>When the agent can’t help, it doesn’t loop. It logs a case summarizing the conversation, gives the customer the case number and offers a human, and the support lead gets an alert. A dashboard then shows which restaurants customers complain about but who rarely report problems themselves, which is who Merchant Ops should call first.</p>
+      <p>I built it with Ethan Skinner; I was the support lead and org admin.</p>
+    </div>
+
+    <h2 class="shots-head">The merchant reports a problem</h2>
+    <div class="shots">
+      <figure class="shot">
+        <img src="/assets/pronto/merchant-site-home.jpg" alt="Pronto merchant support site home page with a Report a problem tonight form" loading="lazy">
+        <figcaption>A support site for restaurants, separate from the customer one</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="/assets/pronto/merchant-report-form.jpg" alt="The report form filled in: storefront Urban Table Downtown, message Out of fries tonight" loading="lazy">
+        <figcaption>No login or app: an email, a storefront and a message</figcaption>
+      </figure>
+      <figure class="shot wide">
+        <img src="/assets/pronto/merchant-case-autofilled.jpg" alt="Salesforce case Out of fries tonight with type, reason Out of Stock, storefront, contact and Merchant Ops Queue filled in" loading="lazy">
+        <figcaption>It lands as a case, auto-classified as Out of Stock and routed to Merchant Ops</figcaption>
+      </figure>
+    </div>
+
+    <h2 class="shots-head">The customer complains</h2>
+    <div class="shots chat">
+      <figure class="shot">
+        <img src="/assets/pronto/chat-1-verify.png" alt="Chat: the customer says their fries were missing and the agent asks for email and last name" loading="lazy">
+        <figcaption>Verify identity</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="/assets/pronto/chat-2-agent-knows-merchant-report.png" alt="Chat: the agent says Urban Table Downtown already reported being out of fries and offers a $14.20 refund" loading="lazy">
+        <figcaption>The agent already knows</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="/assets/pronto/chat-3-refund-issued.png" alt="Chat: the customer accepts and the agent issues refund REF-0007" loading="lazy">
+        <figcaption>Refund, once confirmed</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="/assets/pronto/chat-4-vague-messages.png" alt="Chat: the customer replies vaguely and the agent asks one clarifying question" loading="lazy">
+        <figcaption>One clarifying question</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="/assets/pronto/chat-5-failure-case-logged.png" alt="Chat: after a second vague reply the agent logs case 00001131 and offers a live agent" loading="lazy">
+        <figcaption>Then a case, not a loop</figcaption>
+      </figure>
+    </div>
+
+    <h2 class="shots-head">Behind the scenes</h2>
+    <div class="shots">
+      <figure class="shot wide">
+        <img src="/assets/pronto/bell-alert-to-support-lead.jpg" alt="Agent failure case with a notification to the support lead: Agent failure, Clarification Loop (Medium)" loading="lazy">
+        <figcaption>The agent writes the failure case and the support lead is alerted</figcaption>
+      </figure>
+      <figure class="shot wide">
+        <img src="/assets/pronto/dashboard-service-health.jpg" alt="Pronto Service Health dashboard: issues by storefront and source, issue mix, agent failures by type, open follow-up work" loading="lazy">
+        <figcaption>Service health: customer vs. merchant reports per storefront (sample data)</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="/assets/pronto/flow-merchant-report-enrichment.jpg" alt="Salesforce Flow that matches the contact, finds the storefront, classifies the report and routes it" loading="lazy">
+        <figcaption>The flow that fills in merchant reports</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="/assets/pronto/agent-structure-builder.jpg" alt="Agentforce Builder showing a router and five subagents" loading="lazy">
+        <figcaption>The agent: a router and five subagents</figcaption>
+      </figure>
+    </div>
+
+    <h2 class="shots-head">What’s next</h2>
+    <div class="prose">
+      <p>The judges’ note was that a merchant report should change what customers can order: if the restaurant is out of fries, the app should stop selling fries rather than refund them afterward. The menu data was already in the org, so it’s one more step in the flow.</p>
+      <div class="tags">
+        <span class="tag">Service Cloud</span>
+        <span class="tag">Agentforce</span>
+        <span class="tag">Flow</span>
+        <span class="tag">Apex</span>
+        <span class="tag">LWC</span>
+        <span class="tag">Experience Cloud</span>
+        <span class="tag">With Ethan Skinner</span>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Valen Cole</p>
+    <ul>
+      <li><a href="/projects/">All projects</a></li>
+      <li><a href="/">Home</a></li>
+      <li><a href="mailto:valen.a.d.c@gmail.com">Email</a></li>
+    </ul>
+  </footer>
+</main>
+
+<script src="/assets/mode.js"></script>
+</body>
+</html>
