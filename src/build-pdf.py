@@ -52,7 +52,7 @@ HDR = ('<div style="font:8px Helvetica,Arial,sans-serif;color:#7a7a74;width:100%
        f'<span>{TITLE}</span><span>{AUTHOR}</span></div>')
 FTR = ('<div style="font:8px Helvetica,Arial,sans-serif;color:#7a7a74;width:100%;'
        'padding:0 54px;display:flex;justify-content:space-between;">'
-       '<span>operationsguy.netlify.app/writing/ghana-roads/</span>'
+       '<span>valencole.com/writing/ghana-roads/</span>'
        '<span><span class="pageNumber"></span>&nbsp;/&nbsp;<span class="totalPages"></span></span>'
        '</div>')
 
@@ -109,7 +109,7 @@ def main():
     for p in r.pages:
         w.add_page(p)
     w.add_metadata({"/Title": TITLE, "/Author": AUTHOR, "/Subject": SUBJECT,
-                    "/Creator": "operationsguy.netlify.app", "/Keywords": KEYWORDS})
+                    "/Creator": "valencole.com", "/Keywords": KEYWORDS})
     with open(OUT, "wb") as f:
         w.write(f)
 

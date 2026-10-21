@@ -1,6 +1,6 @@
 # valencole-site
 
-Source for the site deployed at **operationsguy.netlify.app**.
+Source for the site deployed at **valencole.com**.
 
 ## How deploys work
 

@@ -2,7 +2,7 @@
 
 ### Why Ghana's road maintenance funds keep failing, and the four changes that would matter most
 
-**Valen Cole** · September 4, 2026 · operationsguy.netlify.app
+**Valen Cole** · September 4, 2026 · valencole.com
 
 > **Abstract.** Ghana has created a dedicated road maintenance fund twice — in 1997, and again in 2025. Neither has arrested the deterioration of the network. The constraint this memo can document is not the absence of ring-fenced financing but the way the financing statutes are drafted: the maintenance floor pools preservation with repair, the arrears duty carries no deadline, the performance-contracting mandate carries no target, and the levy has no mechanism for adjusting itself. Each instrument can be complied with in full while the network gets worse. In 2025 the Ministry of Roads and Highways budgeted 45.3% of its appropriation to its Road and Bridge Construction programme — construction, major rehabilitation, reconstruction and upgrading — and 3.78% to routine and periodic maintenance combined. This memo traces the mechanism from primary sources and proposes four changes, ordered by what each requires to work.
 

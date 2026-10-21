@@ -2,4 +2,4 @@ User-agent: *
 Disallow: /demos/
 Disallow: /ops/
 
-Sitemap: https://operationsguy.netlify.app/sitemap.xml
+Sitemap: https://valencole.com/sitemap.xml
