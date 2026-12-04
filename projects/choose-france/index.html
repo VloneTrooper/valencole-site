@@ -187,6 +187,9 @@
   .timeline li::before { content: ""; position: absolute; left: calc(-1.1rem - 7px); top: .3rem; width: 10px; height: 10px; background: var(--paper); border: 2px solid var(--ink); }
   .timeline li.next::before { background: var(--ink); }
   .timeline .when { font-family: var(--type); font-size: .8rem; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+  .next-block { margin-top: 1rem; max-width: 70ch; border: 1.5px dashed var(--ink); padding: .6rem .8rem; }
+  .next-block h3 { margin: 0 0 .25rem; font-size: .85rem; letter-spacing: .05em; text-transform: uppercase; }
+  .next-block p { margin: 0; }
   .ladder { display: grid; gap: 1.2rem; margin-top: 1.2rem; }
   @media (min-width: 48rem) { .ladder { grid-template-columns: repeat(3, minmax(0,1fr)); align-items: start; } .ladder .rung:nth-child(1) { margin-top: 5rem; } .ladder .rung:nth-child(2) { margin-top: 2.5rem; } }
   .rung { border: 2px solid var(--ink); background: var(--paper); box-shadow: 6px 6px 0 var(--shade); }
@@ -278,8 +281,8 @@
   <header class="page-head">
     <p class="file-line"><span>File CF / 2018–2021</span><span class="stamp">Public sources</span><span id="file-count">49 announcements</span></p>
     <h1>Announcement to Deployment</h1>
-    <!-- DRAFT one-liner: Valen to rewrite -->
-    <p class="oneliner">Where 49 Choose France investment pledges (2018–2021) said they would land, coded from the French text and checked by hand. Pick a region to open its file.</p>
+    <!-- DRAFT one-liner (first person): Valen to rewrite -->
+    <p class="oneliner">Where 49 Choose France investment pledges (2018–2021) said they would land, coded from the French text and checked by me, field by field. Pick a region to open its file.</p>
   </header>
 
   <div class="tabs" role="tablist" aria-label="Sections">
@@ -317,23 +320,27 @@
   <!-- ===== 03 METHOD ===== -->
   <section role="tabpanel" id="p-method" aria-labelledby="t-method" tabindex="-1" hidden>
 
-    <!-- DRAFT prose throughout this tab: Valen to rewrite in his own voice -->
+    <!-- DRAFT prose throughout this tab (first person): Valen to rewrite -->
     <section class="m-sec" aria-labelledby="m-what">
       <h2 id="m-what"><span class="tw">§1</span>What this is</h2>
-      <p>Every year at the Choose France summit, foreign companies pledge billions of euros and thousands of jobs in France. Some of those pledges are new money and firm decisions; some are re-announcements, hiring plans or figures with no decision attached. This panel turns 49 of those announcements into structured, comparable records, each one traceable to the French sentence it came from.</p>
-      <p>Each row is one announcement from the 2018, 2019, 2020 or 2021 summit, coded on nine fields: project type, whether it is in scope as a physical investment, amount, amount qualifier, jobs, jobs qualifier, site, stated timeline and how firmly the pledge is worded. The rules are written down in a codebook (for example, "environ 60 millions" is coded 60, <em>about</em>; a figure with no decision verb is <em>unqualified</em>), and the coding follows only the words of the announcement, never later news.</p>
-      <p>The coding was done by an AI model following that codebook, but only after a blind test showed it could: a sample of announcements was coded by hand first, without seeing the AI's answers, and the two were compared field by field. Every row was then reviewed by a person, and every disagreement was settled against the codebook and the French source.</p>
-      <p><strong>What it does not show yet:</strong> whether the projects were built. Outcome tracking is the next phase.</p>
+      <p>Every year at the Choose France summit, foreign companies pledge billions of euros and thousands of jobs in France. Some of those pledges are new money and firm decisions; some are re-announcements, hiring plans or figures with no decision attached. I turned 49 of those announcements into structured, comparable records, each one traceable to the French sentence it came from.</p>
+      <p>Each row is one announcement from the 2018, 2019, 2020 or 2021 summit, coded on nine fields: project type, whether it is in scope as a physical investment, amount, amount qualifier, jobs, jobs qualifier, site, stated timeline and how firmly the pledge is worded. I wrote the rules down in a codebook (for example, "environ 60 millions" is coded 60, <em>about</em>; a figure with no decision verb is <em>unqualified</em>), and I code only the words of the announcement, never later news.</p>
+      <p>An AI model did the coding, following that codebook, but only after a blind test showed it could: I hand-coded a sample of announcements first, without seeing the AI's answers, and compared the two field by field. I then reviewed every row and settled every disagreement against the codebook and the French source.</p>
+      <p><strong>What it does not show yet:</strong> whether the projects were built. That is the next phase (see below).</p>
     </section>
 
     <section class="m-sec" aria-labelledby="m-time">
       <h2 id="m-time"><span class="tw">§2</span>How it was built</h2>
       <ol class="timeline" id="timeline"></ol>
+      <div class="next-block">
+        <h3 class="tw">Next: outcomes</h3>
+        <p>I will track whether each project was built using dated press coverage (Nexis Uni, through the University of Utah's Marriott Library), read by hand. Licensed article text stays out of AI tools.</p>
+      </div>
     </section>
 
     <section class="m-sec" aria-labelledby="m-ladder">
       <h2 id="m-ladder"><span class="tw">§3</span>Validation ladder</h2>
-      <p>Each step tested the AI on text further from where its rules were written. Raw scores compare the AI with the hand-coded answers exactly as they were locked; after-review scores count a field as right once the disagreement was settled against the codebook and the French text. They are reported side by side, never one instead of the other.</p>
+      <p>Each step tested the AI on text further from where its rules were written. Raw scores compare the AI with my hand-coded answers exactly as I locked them; after-review scores count a field as right once the disagreement was settled against the codebook and the French text. They are reported side by side, never one instead of the other.</p>
       <div class="ladder" id="ladder"></div>
       <p class="agree-line" id="agree-line"></p>
       <p class="draft" id="val-status"></p>
@@ -341,7 +348,7 @@
 
     <section class="m-sec" aria-labelledby="m-dis">
       <h2 id="m-dis"><span class="tw">§4</span>Where the disagreements came from</h2>
-      <p class="fine" style="margin-top:0">Every field where the AI and the hand-coded answer differed, by who turned out to be wrong after checking the French source. Most misses were the human coder's, on mechanical rules (timelines, hedge words, spellings, scope).</p>
+      <p class="fine" style="margin-top:0">Every field where the AI and the hand-coded answer differed, by who turned out to be wrong after checking the French source. Most misses were mine, on mechanical rules (timelines, hedge words, spellings, scope).</p>
       <div class="legend" id="legend"></div>
       <div class="bars" id="bars" role="list"></div>
       <details class="view"><summary>Table view</summary><div id="dis-table"></div></details>
@@ -359,7 +366,7 @@
 
     <section class="m-sec" aria-labelledby="m-src">
       <h2 id="m-src"><span class="tw">§7</span>Sources</h2>
-      <p>Sources are public: the Reuters summit roundup via BFM Bourse (2018), AFP via L'info durable and Le Monde Informatique (2019), Le Moci (2020) and the DG Trésor press kit (2021). Each row links to its source. The 2018–2019 rows were coded by hand; the 2020 and 2021 rows were coded by the AI and then reviewed field by field. Region and origin country are looked up, not extracted; origin is the controlling group's country. Amounts and jobs are for the coded part of each announcement, which can be smaller than the headline total; the notes on each row say what else was announced.</p>
+      <p>I used public sources only: the Reuters summit roundup via BFM Bourse (2018), AFP via L'info durable and Le Monde Informatique (2019), Le Moci (2020) and the DG Trésor press kit (2021). Each row links to its source. I coded the 2018–2019 rows by hand; the AI coded the 2020 and 2021 rows and I reviewed them field by field. I looked up region and origin country rather than extracting them; origin is the controlling group's country. Amounts and jobs are for the coded part of each announcement, which can be smaller than the headline total; the notes on each row say what else was announced.</p>
       <p class="fine">Region outlines: IGN Admin Express (2018 edition) via the open france-geojson project, simplified for this page.</p>
     </section>
 
@@ -368,8 +375,9 @@
       <ul style="max-width:70ch">
         <li><strong>Extraction.</strong> Prompt 1 ran on ChatGPT inside an n8n prototype (model not recorded). Prompts 2, 3 and 4 ran on Claude Opus 5.5, each run in a fresh, isolated chat with a frozen, versioned prompt.</li>
         <li><strong>Build.</strong> Claude Code, with sub-agents for the numbers check and the quote checks, built this page, the scoring scripts and the assistant. The assistant runs on Claude Haiku 5.5 and gets every number from code over the dataset.</li>
-        <li><strong>Limits.</strong> No licensed database (Nexis) text went into any AI tool. Every coding rule, scope call and review ruling is Valen's.</li>
+        <li><strong>Limits.</strong> No licensed database text went into any AI tool. Every coding rule, scope call and review ruling is mine.</li>
       </ul>
+      <p class="fine">Parts of this work were also submitted as my Business AI capstone at the University of Utah.</p>
     </section>
   </section>
 
@@ -478,20 +486,19 @@ function initTabs() {
 /* ===== METHOD (all figures from VALIDATION, i.e. numbers_FROZEN.csv) ===== */
 const V = VALIDATION;
 const TIMELINE = [
-  ["Aug 2026", "Framing", "One question chosen from a shortlist. A rubric chosen over a statistical model once the press kits were counted. A US-only scope rejected for a cross-year cohort."],
-  ["Sept–Oct", "Course fit and prototype", "Approved as the IS 3540 capstone. An n8n prototype labelled a conditional pledge as firm: the first recorded extraction error."],
-  ["20–21 Oct", "Sources", "The population fixed before any evidence was read; a fixed search protocol; Nexis Uni chosen over Factiva."],
-  ["12 Nov", "Population and scope", "Business France's list closed the gaps; scope set by its ownership-and-jobs definition."],
-  ["15 Nov", "Hand key", `2018 coded by hand. Prompt 2 matched ${V.tuning2018.agree} of ${V.tuning2018.of} fields, and most disagreements traced to the key. 2019 set aside as the test.`],
-  ["16–20 Nov", "Rules and tuning", `Key errors checked against the French text (${V.tuning2018.afterReview.agree} of ${V.tuning2018.afterReview.of} after review). Every open rule decided; Prompt 3 tuning runs on 2018 scored ${V.tuning2018.tuningRuns} of ${V.tuning2018.of}.`],
-  ["1–2 Dec", "Freeze", `Pass mark set before any results: ${V.blind2019.passMark * 100}% raw. Prompt 3 frozen.`],
-  ["2–3 Dec", "Blind test, 2019", `${V.blind2019.agree} of ${V.blind2019.of} (${pct(V.blind2019.agree, V.blind2019.of)}): a pass by one field. AI-first coding approved from 2020 on.`],
-  ["3 Dec", "2020 AI-first, Prompt 4", "2020 coded by the frozen Prompt 3 and reviewed; the rules from that review went into Prompt 4."],
+  ["Aug 2026", "Framing", "I chose one question from a shortlist, a rubric over a statistical model once I had counted the press kits, and a cross-year cohort over a US-only scope."],
+  ["20–21 Oct", "Sources", "I fixed the population before reading any evidence, and set a fixed search protocol."],
+  ["12 Nov", "Population and scope", "Business France's list closed the gaps; I set scope by its ownership-and-jobs definition."],
+  ["15 Nov", "Hand key", `I coded 2018 by hand. Prompt 2 matched ${V.tuning2018.agree} of ${V.tuning2018.of} fields, and most disagreements traced to my key. I set 2019 aside as the test.`],
+  ["16–20 Nov", "Rules and tuning", `I checked key errors against the French text (${V.tuning2018.afterReview.agree} of ${V.tuning2018.afterReview.of} after review). I decided every open rule; Prompt 3 tuning runs on 2018 scored ${V.tuning2018.tuningRuns} of ${V.tuning2018.of}.`],
+  ["1–2 Dec", "Freeze", `I set the pass mark before any results: ${V.blind2019.passMark * 100}% raw. Prompt 3 frozen.`],
+  ["2–3 Dec", "Blind test, 2019", `${V.blind2019.agree} of ${V.blind2019.of} (${pct(V.blind2019.agree, V.blind2019.of)}): a pass by one field. I switched to AI-first coding from 2020 on.`],
+  ["3 Dec", "2020 AI-first, Prompt 4", "The frozen Prompt 3 coded 2020 and I reviewed it; the rules from that review went into Prompt 4."],
   ["3 Dec", "2021 unseen", `Both prompts matched ${V.blind2021.agree} of ${V.blind2021.of} fields on the blind rows. 49 rows coded; extraction closed for v1.`],
-  ["Next", "Outcomes", "Whether each project was built."],
+  ["Next", "Outcomes", "Whether each project was built (below)."],
 ];
 const WRONG = [
-  ["My hand-coded key was ground truth.", `${V.tuning2018.keyErrors} of the ${V.tuning2018.disagreements} disagreements on 2018 traced to my key.`, "Disagreements settled against the French text only, and a separate blind test on 2019."],
+  ["My hand-coded key was ground truth.", `${V.tuning2018.keyErrors} of the ${V.tuning2018.disagreements} disagreements on 2018 traced to my key.`, "I settled disagreements against the French text only, and ran a separate blind test on 2019."],
   ["A pass mark measured after reviewing the disagreements.", "A score taken after review can't fail.", `${V.blind2019.passMark * 100}% on the raw score, set before any adjudication.`],
   ["99 of 99 on 2018 was enough to stop hand coding.", "2018 was the data the rules were tuned on; nothing had been tested on unseen text.", "One blind hand-coded test on 2019 first."],
   ["The AI could take a raw article.", "The first 2019 run merged closely worded announcements.", "Splitting a source into announcements became its own step; input goes in as labelled blocks."],
@@ -499,8 +506,8 @@ const WRONG = [
   ["Openings and inaugurations would count as conversions.", "They were never promises.", "Tagged COMPLETED_AT_ANNOUNCEMENT and kept out of the rate."],
 ];
 const CAUGHT = [
-  ["Blind keys", `${V.blindRows} announcements (${V.blindFields} fields) were hand-coded before any AI output was seen, and the comparison sheets were locked.`],
-  ["Pass mark set in advance", `${V.blind2019.passMark * 100}% raw agreement, fixed before the 2019 results. Raw and after-review scores are always reported side by side.`],
+  ["Blind keys", `${V.blindRows} announcements (${V.blindFields} fields) I hand-coded before seeing any AI output; I locked the comparison sheets afterwards.`],
+  ["Pass mark set in advance", `${V.blind2019.passMark * 100}% raw agreement, which I fixed before the 2019 results. Raw and after-review scores are always reported side by side.`],
   ["Saved outputs re-scored by a script", "The saved AI outputs for 2019 and 2021 were re-scored field by field by a script, separately from the spreadsheet. It found the same misses."],
   ["Quotes checked against the sources", "Every row carries the French sentence it was coded from, checked against the source text."],
   ["Answer key built separately", "The assistant's test answers come from a separate script, not from the assistant's own code, and are signed off before any test run."],
@@ -514,9 +521,9 @@ function renderMethod() {
   const rungs = [
     { step: "Step 1 · 2018 · tuning", sub: "11 announcements. The rules were written on these, so this is not a test.", big: pct(V.tuning2018.agree, V.tuning2018.of),
       lines: [`${V.tuning2018.agree}/${V.tuning2018.of} raw (Prompt 2)`, `${V.tuning2018.afterReview.agree}/${V.tuning2018.afterReview.of} after review`, `Prompt 3 tuning runs: ${V.tuning2018.tuningRuns} of ${V.tuning2018.of}`] },
-    { step: "Step 2 · 2019 · blind", sub: `8 announcements, hand-coded before any AI output was seen. Pass mark ${V.blind2019.passMark * 100}% raw, set in advance.`, big: pct(V.blind2019.agree, V.blind2019.of), pass: true,
+    { step: "Step 2 · 2019 · blind", sub: `8 announcements I hand-coded before seeing any AI output. Pass mark ${V.blind2019.passMark * 100}% raw, set in advance.`, big: pct(V.blind2019.agree, V.blind2019.of), pass: true,
       lines: [`${V.blind2019.agree}/${V.blind2019.of} raw: a pass by one field`, `${pct(V.blind2019.afterReview.agree, V.blind2019.afterReview.of)} after review (${V.blind2019.afterReview.agree}/${V.blind2019.afterReview.of})`, `${pct(V.blind2019.exBlank.agree, V.blind2019.exBlank.of)} leaving out fields both left blank (${V.blind2019.exBlank.agree}/${V.blind2019.exBlank.of})`] },
-    { step: "Step 3 · 2021 · unseen", sub: "5 blind announcements, hand-coded before either prompt ran.", big: pct(V.blind2021.agree, V.blind2021.of),
+    { step: "Step 3 · 2021 · unseen", sub: "5 blind announcements I hand-coded before either prompt ran.", big: pct(V.blind2021.agree, V.blind2021.of),
       lines: [`${V.blind2021.agree}/${V.blind2021.of} raw, same for ${V.blind2021.note}`, `${pct(V.blind2021.exBlank.agree, V.blind2021.exBlank.of)} leaving out both-blank fields (${V.blind2021.exBlank.agree}/${V.blind2021.exBlank.of})`, `After review: Prompt 3 ${V.blind2021.afterReview.p3.join("/")}, Prompt 4 ${V.blind2021.afterReview.p4.join("/")}`] },
   ];
   const lad = document.getElementById("ladder");
