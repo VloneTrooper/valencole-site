@@ -24,6 +24,12 @@
   "provenance": "Hand key (Valen)",
   "source_name": "Reuters (via BFM Bourse), 22 Jan 2018",
   "source_url": "https://www.tradingsat.com/actualites/informations-societes/marche-principales-annonces-d-investissements-du-sommet-de-versailles-783309.html",
+  "additional_sources": [
+   {
+    "name": "Reuters (via BFM Bourse / tradingsat), 22 Jan 2018",
+    "url": "https://www.tradingsat.com/actualites/informations-societes/marche-principales-annonces-d-investissements-du-sommet-de-versailles-783309.html"
+   }
+  ],
   "quotes": {
    "amount": "Le constructeur japonais annonce un investissement de 300 millions d'euros sur son site d'Onnaing, près de Valenciennes (Nord), qui compte actuellement 3.800 personnes.",
    "jobs": "Cet investissement doit permettre de recruter 700 CDI et 100 intérimaires d’ici à 2020",
@@ -59,6 +65,12 @@
   "provenance": "Hand key (Valen)",
   "source_name": "Reuters (via BFM Bourse), 22 Jan 2018",
   "source_url": "https://www.tradingsat.com/actualites/informations-societes/marche-principales-annonces-d-investissements-du-sommet-de-versailles-783309.html",
+  "additional_sources": [
+   {
+    "name": "Reuters (via BFM Bourse / tradingsat), 22 Jan 2018",
+    "url": "https://www.tradingsat.com/actualites/informations-societes/marche-principales-annonces-d-investissements-du-sommet-de-versailles-783309.html"
+   }
+  ],
   "quotes": {
    "amount": "Le groupe fondé par Mark Zuckerberg a annoncé dans la nuit son intention d'investir 10 millions d'euros supplémentaires en France via son centre de recherche dans le domaine de l'intelligence artificielle.",
    "jobs": "Le site parisien de FAIR, le laboratoire de recherche du groupe en intelligence artificielle du groupe, accueillera à l'horizon 2022 60 chercheurs et ingénieurs et 40 doctorants.",
@@ -84,15 +96,22 @@
   "region": "Île-de-France",
   "stated_timeline": "3 years",
   "commitment": "firm",
-  "coder_notes": "Acquisition mentioned in announcement, seperate from money. Huningue, MULTI - BUNDLED",
+  "coder_notes": "Acquisition mentioned in announcement, seperate from money. Huningue, MULTI - BUNDLED RE-ANNOUNCED ('Novartis a également confirmé son plan d'investissement').",
   "tags": [
    "MULTI",
-   "BUNDLED"
+   "BUNDLED",
+   "RE-ANNOUNCED"
   ],
   "linked_to": null,
   "provenance": "Hand key (Valen)",
   "source_name": "Reuters (via BFM Bourse), 22 Jan 2018",
   "source_url": "https://www.tradingsat.com/actualites/informations-societes/marche-principales-annonces-d-investissements-du-sommet-de-versailles-783309.html",
+  "additional_sources": [
+   {
+    "name": "Reuters (via BFM Bourse / tradingsat), 22 Jan 2018",
+    "url": "https://www.tradingsat.com/actualites/informations-societes/marche-principales-annonces-d-investissements-du-sommet-de-versailles-783309.html"
+   }
+  ],
   "quotes": {
    "amount": "Novartis a également confirmé son plan d'investissement sur trois ans de 900 millions d'euros, en essais et recherche clinique, dans le nouveau siège social à Rueil-Malmaison et dans l’extension de l’usine de Huningue (Haut-Rhin).",
    "jobs": null,
@@ -120,14 +139,22 @@
   "region": "Île-de-France",
   "stated_timeline": null,
   "commitment": "firm",
-  "coder_notes": "No money listed. Re-announced, MULTI: AI research centre (no site or figures), Derived: 1000-700=300",
+  "coder_notes": "No money listed. RE-ANNOUNCED, MULTI: AI research centre (no site or figures), DERIVED: 1000-700=300",
   "tags": [
-   "MULTI"
+   "MULTI",
+   "DERIVED",
+   "RE-ANNOUNCED"
   ],
   "linked_to": null,
   "provenance": "Hand key (Valen)",
   "source_name": "Reuters (via BFM Bourse), 22 Jan 2018",
   "source_url": "https://www.tradingsat.com/actualites/informations-societes/marche-principales-annonces-d-investissements-du-sommet-de-versailles-783309.html",
+  "additional_sources": [
+   {
+    "name": "Reuters (via BFM Bourse / tradingsat), 22 Jan 2018",
+    "url": "https://www.tradingsat.com/actualites/informations-societes/marche-principales-annonces-d-investissements-du-sommet-de-versailles-783309.html"
+   }
+  ],
   "quotes": {
    "amount": null,
    "jobs": "Le groupe avait déjà annoncé en septembre qu'il allait augmenter de près de 50% les effectifs présents au siège, dans le 9e arrondissement de Paris. Ces effectifs passeront de 700 à 1.000, avec l'ambition \"de devenir un vrai campus\".",
@@ -159,6 +186,12 @@
   "provenance": "Hand key (Valen)",
   "source_name": "Reuters (via BFM Bourse), 22 Jan 2018",
   "source_url": "https://www.tradingsat.com/actualites/informations-societes/marche-principales-annonces-d-investissements-du-sommet-de-versailles-783309.html",
+  "additional_sources": [
+   {
+    "name": "Reuters (via BFM Bourse / tradingsat), 22 Jan 2018",
+    "url": "https://www.tradingsat.com/actualites/informations-societes/marche-principales-annonces-d-investissements-du-sommet-de-versailles-783309.html"
+   }
+  ],
   "quotes": {
    "amount": "Le fournisseur allemand de logiciels a décidé d'investir plus de deux milliards d'euros sur cinq ans en faveur de l'innovation en France.",
    "jobs": null,
@@ -193,6 +226,12 @@
   "provenance": "Hand key (Valen)",
   "source_name": "Reuters (via BFM Bourse), 22 Jan 2018",
   "source_url": "https://www.tradingsat.com/actualites/informations-societes/marche-principales-annonces-d-investissements-du-sommet-de-versailles-783309.html",
+  "additional_sources": [
+   {
+    "name": "Reuters (via BFM Bourse / tradingsat), 22 Jan 2018",
+    "url": "https://www.tradingsat.com/actualites/informations-societes/marche-principales-annonces-d-investissements-du-sommet-de-versailles-783309.html"
+   }
+  ],
   "quotes": {
    "amount": null,
    "jobs": "Manpower : projet de création d’emplois dans les quartiers de la ville (1.000 emplois CDI intérimaires), couplés à une formation à un métier demandé par le bassin d’emploi.",
@@ -224,6 +263,12 @@
   "provenance": "Hand key (Valen)",
   "source_name": "Reuters (via BFM Bourse), 22 Jan 2018",
   "source_url": "https://www.tradingsat.com/actualites/informations-societes/marche-principales-annonces-d-investissements-du-sommet-de-versailles-783309.html",
+  "additional_sources": [
+   {
+    "name": "Reuters (via BFM Bourse / tradingsat), 22 Jan 2018",
+    "url": "https://www.tradingsat.com/actualites/informations-societes/marche-principales-annonces-d-investissements-du-sommet-de-versailles-783309.html"
+   }
+  ],
   "quotes": {
    "amount": "General Mills : extension d'une ligne de production de bâtonnets glacés sur le site d'Arras pour 17 millions d'euros avec une cinquantaine d'emplois attendus.",
    "jobs": "avec une cinquantaine d'emplois attendus.",
@@ -249,12 +294,20 @@
   "region": "Île-de-France",
   "stated_timeline": null,
   "commitment": "unqualified",
-  "coder_notes": null,
-  "tags": [],
+  "coder_notes": "HEDGED ('65 créations d’emplois attendues').",
+  "tags": [
+   "HEDGED"
+  ],
   "linked_to": null,
   "provenance": "Hand key (Valen)",
   "source_name": "Reuters (via BFM Bourse), 22 Jan 2018",
   "source_url": "https://www.tradingsat.com/actualites/informations-societes/marche-principales-annonces-d-investissements-du-sommet-de-versailles-783309.html",
+  "additional_sources": [
+   {
+    "name": "Reuters (via BFM Bourse / tradingsat), 22 Jan 2018",
+    "url": "https://www.tradingsat.com/actualites/informations-societes/marche-principales-annonces-d-investissements-du-sommet-de-versailles-783309.html"
+   }
+  ],
   "quotes": {
    "amount": "East Balt : investissement de 37 millions d'euros sur le site de Plessy-Pâté (Essonne), une usine de fabrication de buns (pains) pour ce sous-traitant de Burger King (65 créations d’emplois attendues).",
    "jobs": "(65 créations d’emplois attendues)",
@@ -286,6 +339,12 @@
   "provenance": "Hand key (Valen)",
   "source_name": "Reuters (via BFM Bourse), 22 Jan 2018",
   "source_url": "https://www.tradingsat.com/actualites/informations-societes/marche-principales-annonces-d-investissements-du-sommet-de-versailles-783309.html",
+  "additional_sources": [
+   {
+    "name": "Reuters (via BFM Bourse / tradingsat), 22 Jan 2018",
+    "url": "https://www.tradingsat.com/actualites/informations-societes/marche-principales-annonces-d-investissements-du-sommet-de-versailles-783309.html"
+   }
+  ],
   "quotes": {
    "amount": "Fresh Del Monte : création d’une usine de découpe de fruits frais dans la Somme, représentant un investissement de 9 millions d'euros.",
    "jobs": null,
@@ -319,6 +378,12 @@
   "provenance": "Hand key (Valen)",
   "source_name": "Reuters (via BFM Bourse), 22 Jan 2018",
   "source_url": "https://www.tradingsat.com/actualites/informations-societes/marche-principales-annonces-d-investissements-du-sommet-de-versailles-783309.html",
+  "additional_sources": [
+   {
+    "name": "Reuters (via BFM Bourse / tradingsat), 22 Jan 2018",
+    "url": "https://www.tradingsat.com/actualites/informations-societes/marche-principales-annonces-d-investissements-du-sommet-de-versailles-783309.html"
+   }
+  ],
   "quotes": {
    "amount": null,
    "jobs": "Ce projet devrait représenter 120 emplois sur 3 ans à Paris et en Bretagne.",
@@ -344,12 +409,20 @@
   "region": "Normandie",
   "stated_timeline": null,
   "commitment": "unqualified",
-  "coder_notes": "Potential to increase invesment",
-  "tags": [],
+  "coder_notes": "Potential to increase invesment PHASE ('création de 45 emplois en première phase').",
+  "tags": [
+   "PHASE"
+  ],
   "linked_to": null,
   "provenance": "Hand key (Valen)",
   "source_name": "Reuters (via BFM Bourse), 22 Jan 2018",
   "source_url": "https://www.tradingsat.com/actualites/informations-societes/marche-principales-annonces-d-investissements-du-sommet-de-versailles-783309.html",
+  "additional_sources": [
+   {
+    "name": "Reuters (via BFM Bourse / tradingsat), 22 Jan 2018",
+    "url": "https://www.tradingsat.com/actualites/informations-societes/marche-principales-annonces-d-investissements-du-sommet-de-versailles-783309.html"
+   }
+  ],
   "quotes": {
    "amount": "Le groupe agroalimentaire coréen SPC : investissement greenfield de 20 millions d'euros dans la Manche, à Saint James, pour la création d'une usine de confection de viennoiseries surgelées (création de 45 emplois en première phase \"avec un potentiel additionnel important\").",
    "jobs": "(création de 45 emplois en première phase \"avec un potentiel additionnel important\")",
@@ -381,6 +454,7 @@
   "provenance": "Hand key (Valen)",
   "source_name": "AFP (via L'info durable), 21 Jan 2019",
   "source_url": "https://www.linfodurable.fr/macron-promeut-la-france-versailles-devant-150-grands-patrons-9098",
+  "additional_sources": [],
   "quotes": {
    "amount": "Microport: 350 millions d'euros vont être consacrés sur cinq ans à l'agrandissement de son centre de recherche et développement à Clamart (Hauts-de-Seine).",
    "jobs": null,
@@ -415,6 +489,7 @@
   "provenance": "Hand key (Valen)",
   "source_name": "AFP (via L'info durable), 21 Jan 2019",
   "source_url": "https://www.linfodurable.fr/macron-promeut-la-france-versailles-devant-150-grands-patrons-9098",
+  "additional_sources": [],
   "quotes": {
    "amount": "Cet investissement industriel de 135 millions d'euros annoncé en 2015 doit se traduire par la création de 130 emplois.",
    "jobs": "Cet investissement industriel de 135 millions d'euros annoncé en 2015 doit se traduire par la création de 130 emplois.",
@@ -440,12 +515,13 @@
   "region": "Île-de-France",
   "stated_timeline": "5 years",
   "commitment": "firm",
-  "coder_notes": null,
+  "coder_notes": "Source conflict (same day): Le Monde Informatique reports 61,6 M€ over 3 years ('61,6 millions d’euros sur les trois prochaines années'); AFP ~60 M€ over 5 years is coded.",
   "tags": [],
   "linked_to": null,
   "provenance": "Hand key (Valen)",
   "source_name": "AFP (via L'info durable), 21 Jan 2019",
   "source_url": "https://www.linfodurable.fr/macron-promeut-la-france-versailles-devant-150-grands-patrons-9098",
+  "additional_sources": [],
   "quotes": {
    "amount": "Cisco, environ 60 millions d'euros également sur cinq ans, et Microsoft joignent aussi le geste à la parole.",
    "jobs": null,
@@ -477,6 +553,12 @@
   "provenance": "Hand key (Valen) — revised 3 Dec 2026 after the 2020 review",
   "source_name": "AFP (via L'info durable), 21 Jan 2019",
   "source_url": "https://www.linfodurable.fr/macron-promeut-la-france-versailles-devant-150-grands-patrons-9098",
+  "additional_sources": [
+   {
+    "name": "Le Monde Informatique, 21 Jan 2019",
+    "url": "https://www.lemondeinformatique.fr/actualites/lire-cisco-investit-61-6meteuro-dans-la-transformation-numerique-de-la-france-74079.html"
+   }
+  ],
   "quotes": {
    "amount": null,
    "jobs": "tandis que le second, qui ne chiffre pas son investissement, dédiera son effort à l'intelligence artificielle en accueillant 100 ingénieurs de classe mondiale à Issy-les-Moulineaux (Hauts-de-Seine).",
@@ -503,14 +585,15 @@
   "jobs_qualifier": "exact",
   "site": null,
   "region": null,
-  "stated_timeline": null,
+  "stated_timeline": "By 2019",
   "commitment": "firm",
-  "coder_notes": null,
+  "coder_notes": "Timeline 'en 2019' = By 2019, timeline per K13, 3 Dec ruling; locked Validation 2019 copy unchanged.",
   "tags": [],
   "linked_to": "2020-06",
   "provenance": "Hand key (Valen)",
   "source_name": "AFP (via L'info durable), 21 Jan 2019",
   "source_url": "https://www.linfodurable.fr/macron-promeut-la-france-versailles-devant-150-grands-patrons-9098",
+  "additional_sources": [],
   "quotes": {
    "amount": null,
    "jobs": "Adecco ou McKinsey lancent pour leur part d'ambitieux plans de recrutement de 10.000 personnes en 2019 pour le spécialiste du travail temporaire et d'une centaine de consultants par an pendant trois ans pour le cabinet de conseil.",
@@ -536,12 +619,15 @@
   "region": null,
   "stated_timeline": "3 years",
   "commitment": "firm",
-  "coder_notes": "100 each year for 3 years. ",
-  "tags": [],
+  "coder_notes": "100 each year for 3 years. DERIVED: 100 × 3 = 300 (une centaine de consultants par an pendant trois ans).",
+  "tags": [
+   "DERIVED"
+  ],
   "linked_to": null,
   "provenance": "Hand key (Valen)",
   "source_name": "AFP (via L'info durable), 21 Jan 2019",
   "source_url": "https://www.linfodurable.fr/macron-promeut-la-france-versailles-devant-150-grands-patrons-9098",
+  "additional_sources": [],
   "quotes": {
    "amount": null,
    "jobs": "Adecco ou McKinsey lancent pour leur part d'ambitieux plans de recrutement de 10.000 personnes en 2019 pour le spécialiste du travail temporaire et d'une centaine de consultants par an pendant trois ans pour le cabinet de conseil.",
@@ -573,6 +659,7 @@
   "provenance": "Hand key (Valen)",
   "source_name": "AFP (via L'info durable), 21 Jan 2019",
   "source_url": "https://www.linfodurable.fr/macron-promeut-la-france-versailles-devant-150-grands-patrons-9098",
+  "additional_sources": [],
   "quotes": {
    "amount": "Plus modeste, Transpod financera lui à hauteur de 20 millions d'euros la construction d'une ligne d'essai de train subsonique Hyperloop de 3 km en Haute-Vienne.",
    "jobs": null,
@@ -596,14 +683,15 @@
   "jobs_qualifier": null,
   "site": "Saclay",
   "region": "Île-de-France",
-  "stated_timeline": null,
+  "stated_timeline": "By 2019",
   "commitment": "firm",
-  "coder_notes": "mentioned in passing",
+  "coder_notes": "mentioned in passing Timeline 'en mars prochain' (Le Monde Informatique) = By 2019, timeline per K13, 3 Dec ruling; locked Validation 2019 copy unchanged.",
   "tags": [],
   "linked_to": null,
   "provenance": "Hand key (Valen)",
   "source_name": "Le Monde Informatique, 21 Jan 2019",
   "source_url": "https://www.lemondeinformatique.fr/actualites/lire-cisco-investit-61-6meteuro-dans-la-transformation-numerique-de-la-france-74079.html",
+  "additional_sources": [],
   "quotes": {
    "amount": null,
    "jobs": null,
@@ -639,17 +727,14 @@
   "provenance": "AI (Prompt 3), reviewed by Valen",
   "source_name": "Le Moci, 27 Jan 2020",
   "source_url": "https://www.lemoci.com/actualites/entreprises/attractivite-international-la-france-garde-la-cote-malgre-les-turbulences-sociales/",
+  "additional_sources": [],
   "quotes": {
-   "amount": null,
+   "amount": "Les contrats représentent un investissement global de la part de MSC Croisières de plus de 2 milliards d’euros (Mds EUR)",
    "jobs": null,
-   "commitment": null,
-   "other": [
-    "seront livrés en 2025 et 2027",
-    "devraient générer",
-    "ont annoncé... la signature de contrats fermes"
-   ]
+   "commitment": "L’armateur italo-suisse MSC Croisières et les Chantiers de l’Atlantique implantés à Saint-Nazaire (Pays de la Loire) ont annoncé, lors d’une cérémonie en amont du sommet, le matin à l’Hôtel de Matignon, la signature de contrats fermes pour la construction de deux nouveaux navires MSC World Class GNL, qui seront livrés en 2025 et 2027.",
+   "other": []
   },
-  "quote_status": "fragments quoted in Coder notes; not re-verified against the source text"
+  "quote_status": "verbatim from public source (verified against an independent extraction)"
  },
  {
   "id": "2020-02",
@@ -676,16 +761,16 @@
   "provenance": "AI (Prompt 3), reviewed by Valen",
   "source_name": "Le Moci, 27 Jan 2020",
   "source_url": "https://www.lemoci.com/actualites/entreprises/attractivite-international-la-france-garde-la-cote-malgre-les-turbulences-sociales/",
+  "additional_sources": [],
   "quotes": {
-   "amount": null,
+   "amount": "La firme de la célèbre boisson à bulles née à Atlanta (Géorgie) et Coca-Cola European Partners (CCEP), son principal partenaire embouteilleur en France, prévoient en effet d’investir ensemble jusqu’à 1 Md EUR au cours des cinq prochaines années.",
    "jobs": null,
-   "commitment": null,
+   "commitment": "La firme de la célèbre boisson à bulles née à Atlanta (Géorgie) et Coca-Cola European Partners (CCEP), son principal partenaire embouteilleur en France, prévoient en effet d’investir ensemble jusqu’à 1 Md EUR au cours des cinq prochaines années.",
    "other": [
-    "prévoient d'investir ensemble jusqu'à 1 Md EUR",
-    "prévoient d'investir"
+    "En parallèle, le géant américain s’engage à investir 500 M EUR"
    ]
   },
-  "quote_status": "fragments quoted in Coder notes; not re-verified against the source text"
+  "quote_status": "verbatim from public source (verified against an independent extraction)"
  },
  {
   "id": "2020-03",
@@ -713,16 +798,18 @@
   "provenance": "AI (Prompt 3), reviewed by Valen",
   "source_name": "Le Moci, 27 Jan 2020",
   "source_url": "https://www.lemoci.com/actualites/entreprises/attractivite-international-la-france-garde-la-cote-malgre-les-turbulences-sociales/",
+  "additional_sources": [],
   "quotes": {
-   "amount": null,
+   "amount": "Une première enveloppe de 230 M USD sera consacrée au développement industriel pour la création d’une chaîne de montage autonome et de deux lignes de montage et d’emballage totalement intégrées.",
    "jobs": null,
-   "commitment": null,
+   "commitment": "a annoncé un nouvel investissement pluriannuel de plus de 500 millions de dollars (M USD) soit environ 453 M EUR qui s’étendra sur cinq ans.",
    "other": [
-    "plus de 500 M USD soit environ 453 M EUR",
-    "investira"
+    "de plus de 500 millions de dollars (M USD) soit environ 453 M EUR",
+    "Un autre investissement d’un montant de 275 M USD sera engagé dans la stratégie de recherche et développement (R&D) qui sera renforcée sur le territoire français.",
+    "Enfin, l’entreprise anglo-suédoise investira  15 M USD dans l’implantation d’un hub européen de l’innovation à Paris."
    ]
   },
-  "quote_status": "fragments quoted in Coder notes; not re-verified against the source text"
+  "quote_status": "verbatim from public source (verified against an independent extraction)"
  },
  {
   "id": "2020-04",
@@ -747,17 +834,16 @@
   "provenance": "AI (Prompt 3), reviewed by Valen",
   "source_name": "Le Moci, 27 Jan 2020",
   "source_url": "https://www.lemoci.com/actualites/entreprises/attractivite-international-la-france-garde-la-cote-malgre-les-turbulences-sociales/",
+  "additional_sources": [],
   "quotes": {
-   "amount": null,
+   "amount": "Toyota prévoit de débourser 100 M EUR supplémentaires sur son site de Onnaing.",
    "jobs": null,
-   "commitment": null,
+   "commitment": "Toyota prévoit de débourser 100 M EUR supplémentaires",
    "other": [
-    "supplémentaires",
-    "prévoit de débourser 100 M EUR supplémentaires",
-    "va injecter"
+    "Un investissement de 300 millions d’euros avait déjà été annoncé en janvier 2018"
    ]
   },
-  "quote_status": "fragments quoted in Coder notes; not re-verified against the source text"
+  "quote_status": "verbatim from public source (verified against an independent extraction)"
  },
  {
   "id": "2020-05",
@@ -784,17 +870,17 @@
   "provenance": "AI (Prompt 3), reviewed by Valen",
   "source_name": "Le Moci, 27 Jan 2020",
   "source_url": "https://www.lemoci.com/actualites/entreprises/attractivite-international-la-france-garde-la-cote-malgre-les-turbulences-sociales/",
+  "additional_sources": [],
   "quotes": {
-   "amount": null,
+   "amount": "Le spécialiste américain du transport express international, FedEx Express, a annoncé à l’occasion du sommet Choose France un investissement de 20 M EUR sur son hub de Paris-Charles de Gaulle, au cours des exercices fiscaux 2020 à 2022, pour de nouvelles installations dédiées au transport de fret lourd et des équipements de pistes aériennes.",
    "jobs": null,
-   "commitment": null,
+   "commitment": "FedEx Express, a annoncé à l’occasion du sommet Choose France un investissement de 20 M EUR",
    "other": [
-    "a annoncé un investissement",
-    "investit",
-    "exercices fiscaux 2020 à 2022"
+    "FedEx Express investit 30 M EUR",
+    "Par ailleurs, 10 M EUR seront investis au cours des exercices fiscaux 2020 et 2021 pour moderniser des sites et des équipements en régions, avec notamment la création de nouveaux sites près de Toulouse (Occitanie) et la transformation de systèmes de tri de colis à Lille (Hauts-de-France) et Valence (Auvergne-Rhône-Alpes)."
    ]
   },
-  "quote_status": "fragments quoted in Coder notes; not re-verified against the source text"
+  "quote_status": "verbatim from public source (verified against an independent extraction)"
  },
  {
   "id": "2020-06",
@@ -819,15 +905,14 @@
   "provenance": "AI (Prompt 3), reviewed by Valen",
   "source_name": "Le Moci, 27 Jan 2020",
   "source_url": "https://www.lemoci.com/actualites/entreprises/attractivite-international-la-france-garde-la-cote-malgre-les-turbulences-sociales/",
+  "additional_sources": [],
   "quotes": {
-   "amount": null,
+   "amount": "La société suisse experte du recrutement intérim, Adecco, va ainsi investir 100 M EUR pour former 45 000 personnes en France en 2020",
    "jobs": null,
-   "commitment": null,
-   "other": [
-    "va ainsi investir 100 M EUR pour former"
-   ]
+   "commitment": "Adecco, va ainsi investir 100 M EUR",
+   "other": []
   },
-  "quote_status": "fragments quoted in Coder notes; not re-verified against the source text"
+  "quote_status": "verbatim from public source (verified against an independent extraction)"
  },
  {
   "id": "2020-07",
@@ -852,17 +937,16 @@
   "provenance": "AI (Prompt 3), reviewed by Valen",
   "source_name": "Le Moci, 27 Jan 2020",
   "source_url": "https://www.lemoci.com/actualites/entreprises/attractivite-international-la-france-garde-la-cote-malgre-les-turbulences-sociales/",
+  "additional_sources": [],
   "quotes": {
    "amount": null,
-   "jobs": null,
-   "commitment": null,
+   "jobs": "L’entreprise suédoise de télécommunications Ericsson a annoncé à l’occasion du sommet qu’elle ouvrira cette année un nouveau site de R&D en France qui emploiera jusqu’à 300 salariés.",
+   "commitment": "qu’elle ouvrira cette année un nouveau site de R&D en France",
    "other": [
-    "qu'elle ouvrira cette année un nouveau site de R&D",
-    "emploiera jusqu'à 300 salariés",
-    "cette année"
+    "Une première unité sera établie dans les bureaux d’Ericsson à Massy dans l’Essonne (Ile-de-France), dans le quartier de Paris-Saclay, l’une des plus grandes zones d’innovation d’Europe."
    ]
   },
-  "quote_status": "fragments quoted in Coder notes; not re-verified against the source text"
+  "quote_status": "verbatim from public source (verified against an independent extraction)"
  },
  {
   "id": "2020-08",
@@ -889,15 +973,14 @@
   "provenance": "AI (Prompt 3), reviewed by Valen",
   "source_name": "Le Moci, 27 Jan 2020",
   "source_url": "https://www.lemoci.com/actualites/entreprises/attractivite-international-la-france-garde-la-cote-malgre-les-turbulences-sociales/",
+  "additional_sources": [],
   "quotes": {
    "amount": null,
-   "jobs": null,
-   "commitment": null,
-   "other": [
-    "en marge du sommet"
-   ]
+   "jobs": "Le siège français, où travaillent 40 personnes, devient le quatrième bureau de Netflix en Europe.",
+   "commitment": "En marge du sommet, la plateforme américaine de streaming Netflix a célébré le 17 janvier l’ouverture de son nouveau bureau parisien au cœur du IXème arrondissement.",
+   "other": []
   },
-  "quote_status": "fragments quoted in Coder notes; not re-verified against the source text"
+  "quote_status": "verbatim from public source (verified against an independent extraction)"
  },
  {
   "id": "2021-01",
@@ -922,16 +1005,14 @@
   "provenance": "AI (Prompt 4), reviewed by Valen",
   "source_name": "Choose France 2021 press kit (DG Trésor), sec. III",
   "source_url": "https://www.tresor.economie.gouv.fr/Articles/e21012fa-faf8-4fad-93b8-691e130749df/files/a3e60b64-2522-490f-a9ef-93c4bf80e85e",
+  "additional_sources": [],
   "quotes": {
-   "amount": null,
-   "jobs": null,
-   "commitment": null,
-   "other": [
-    "va construire une gigafactory à Douai",
-    "confirmant ses ambitions"
-   ]
+   "amount": "Avec un investissement d'environ 2 Mds EUR, 2 500 nouveaux emplois seront créés d'ici 2030.",
+   "jobs": "Avec un investissement d'environ 2 Mds EUR, 2 500 nouveaux emplois seront créés d'ici 2030.",
+   "commitment": "Le producteur de batteries Envision AESC va construire une gigafactory à Douai (Hauts de France), confirmant ainsi ses fortes ambitions européennes.",
+   "other": []
   },
-  "quote_status": "fragments quoted in Coder notes; not re-verified against the source text"
+  "quote_status": "verbatim from public source (verified against an independent extraction)"
  },
  {
   "id": "2021-02",
@@ -958,15 +1039,16 @@
   "provenance": "Hand key (blind sample), corrected after review",
   "source_name": "Choose France 2021 press kit (DG Trésor), sec. III",
   "source_url": "https://www.tresor.economie.gouv.fr/Articles/e21012fa-faf8-4fad-93b8-691e130749df/files/a3e60b64-2522-490f-a9ef-93c4bf80e85e",
+  "additional_sources": [],
   "quotes": {
    "amount": null,
    "jobs": null,
-   "commitment": null,
+   "commitment": "SNAP (Etats Unis) annonce son intention d'ouvrir son premier Studio de Réalité Augmentée (RA) au monde basé à Paris.",
    "other": [
-    "annonce son intention d'ouvrir"
+    "Snap aidera à financer le développement d'applications de RA de pointe."
    ]
   },
-  "quote_status": "fragments quoted in Coder notes; not re-verified against the source text"
+  "quote_status": "verbatim from public source (verified against an independent extraction)"
  },
  {
   "id": "2021-03",
@@ -991,15 +1073,14 @@
   "provenance": "AI (Prompt 4), reviewed by Valen",
   "source_name": "Choose France 2021 press kit (DG Trésor), sec. III",
   "source_url": "https://www.tresor.economie.gouv.fr/Articles/e21012fa-faf8-4fad-93b8-691e130749df/files/a3e60b64-2522-490f-a9ef-93c4bf80e85e",
+  "additional_sources": [],
   "quotes": {
-   "amount": null,
-   "jobs": null,
-   "commitment": null,
-   "other": [
-    "annonce un investissement"
-   ]
+   "amount": "WESTINGHOUSE (Etats-Unis) annonce un investissement de 62 MEUR et le recrutement de 60 personnes pour la création d’un pôle de compétences en soudure de dernière génération, contrôles non destructifs et mécanique à Chaponnay (Rhône) pour former et qualifier des opérateurs de très haut niveau qui interviendront sur le parc nucléaire français.",
+   "jobs": "le recrutement de 60 personnes",
+   "commitment": "WESTINGHOUSE (Etats-Unis) annonce un investissement de 62 MEUR",
+   "other": []
   },
-  "quote_status": "fragments quoted in Coder notes; not re-verified against the source text"
+  "quote_status": "verbatim from public source (verified against an independent extraction)"
  },
  {
   "id": "2021-04",
@@ -1028,17 +1109,14 @@
   "provenance": "AI (Prompt 4), reviewed by Valen",
   "source_name": "Choose France 2021 press kit (DG Trésor), sec. III",
   "source_url": "https://www.tresor.economie.gouv.fr/Articles/e21012fa-faf8-4fad-93b8-691e130749df/files/a3e60b64-2522-490f-a9ef-93c4bf80e85e",
+  "additional_sources": [],
   "quotes": {
-   "amount": null,
-   "jobs": null,
-   "commitment": null,
-   "other": [
-    "prévoit d'investir 25 MEUR",
-    "de 200 à 250 nouvelles personnes d'ici à 2026",
-    "devrait recruter"
-   ]
+   "amount": "Grâce à plusieurs contrats remportés depuis 2019 (Intercités et RER-B), le groupe prévoit d’investir 25 MEUR en production et innovation (train léger, flottes de bus urbains, écomobilité) sur son site de Bagnères ainsi que dans un nouveau bureau d’ingénierie à Toulouse.",
+   "jobs": "Il devrait recruter de 200 à 250 nouvelles personnes d’ici à 2026, pour atteindre 450 employés dans l’Hexagone.",
+   "commitment": "le groupe prévoit d’investir 25 MEUR",
+   "other": []
   },
-  "quote_status": "fragments quoted in Coder notes; not re-verified against the source text"
+  "quote_status": "verbatim from public source (verified against an independent extraction)"
  },
  {
   "id": "2021-05",
@@ -1065,17 +1143,16 @@
   "provenance": "Hand key (blind sample), corrected after review",
   "source_name": "Choose France 2021 press kit (DG Trésor), sec. III",
   "source_url": "https://www.tresor.economie.gouv.fr/Articles/e21012fa-faf8-4fad-93b8-691e130749df/files/a3e60b64-2522-490f-a9ef-93c4bf80e85e",
+  "additional_sources": [],
   "quotes": {
-   "amount": null,
+   "amount": "ECOLAB (Etats-Unis), investissement de 20 MEUR dont 15 MEUR pour moderniser et digitaliser l’outil de production des Laboratoires Anios (région lilloise) sur 3 ans",
    "jobs": null,
-   "commitment": null,
+   "commitment": "ECOLAB (Etats-Unis), investissement de 20 MEUR",
    "other": [
-    "15 MEUR pour moderniser et digitaliser l'outil de production des Laboratoires Anios (région lilloise) sur 3 ans",
-    "région lilloise",
-    "investissement de 20 MEUR"
+    "et 5 MEUR pour augmenter de 8 000 tonnes les capacités de production de produits de santé du site de Sainghin (rapatriement en France de ces volumes actuellement sous-traités à l’étranger). Le second projet prévoit le recrutement de 20 salariés en CDI en 2021-2022."
    ]
   },
-  "quote_status": "fragments quoted in Coder notes; not re-verified against the source text"
+  "quote_status": "verbatim from public source (verified against an independent extraction)"
  },
  {
   "id": "2021-06",
@@ -1100,13 +1177,16 @@
   "provenance": "Hand key (blind sample), corrected after review",
   "source_name": "Choose France 2021 press kit (DG Trésor), sec. III",
   "source_url": "https://www.tresor.economie.gouv.fr/Articles/e21012fa-faf8-4fad-93b8-691e130749df/files/a3e60b64-2522-490f-a9ef-93c4bf80e85e",
+  "additional_sources": [],
   "quotes": {
    "amount": null,
-   "jobs": null,
-   "commitment": null,
-   "other": []
+   "jobs": "Elles sont situées en Ile-de-France (Paris, Meaux), Bretagne (Rennes, Quimper), Pays de la Loire (Nantes), Provence Alpes Côte d’Azur (Vitrolles), Occitanie (Nîmes) et Bourgogne Franche Comté (Nevers), et représentent au démarrage une trentaine de postes permanents.",
+   "commitment": "ouvre 8 nouvelles agences en propre en France.",
+   "other": [
+    "Le Groupe recrute aujourd’hui une centaine de personnes dans toute la France via des postes en CDI à destination des jeunes professionnels et des contrats de saisonniers."
+   ]
   },
-  "quote_status": "quote pending"
+  "quote_status": "verbatim from public source (verified against an independent extraction)"
  },
  {
   "id": "2021-07",
@@ -1134,19 +1214,17 @@
   "provenance": "AI (Prompt 4), reviewed by Valen",
   "source_name": "Choose France 2021 press kit (DG Trésor), sec. III",
   "source_url": "https://www.tresor.economie.gouv.fr/Articles/e21012fa-faf8-4fad-93b8-691e130749df/files/a3e60b64-2522-490f-a9ef-93c4bf80e85e",
+  "additional_sources": [],
   "quotes": {
-   "amount": null,
+   "amount": "a lancé un vaste plan de modernisation du site de Dieue-sur-Meuse (Grand Est) de près de 90 M€",
    "jobs": null,
-   "commitment": null,
+   "commitment": "a lancé un vaste plan de modernisation du site de Dieue-sur-Meuse (Grand Est) de près de 90 M€",
    "other": [
-    "vaste plan de modernisation... de près de 90 M€",
-    "26 M€ ont déjà été engagés",
-    "devrait être validée par le groupe",
-    "a lancé",
-    "30 prochaines années"
+    "26 M€ ont déjà été engagés.",
+    "Une nouvelle tranche de 49 M€ liée à une nouvelle ligne de production devrait être validée par le groupe."
    ]
   },
-  "quote_status": "fragments quoted in Coder notes; not re-verified against the source text"
+  "quote_status": "verbatim from public source (verified against an independent extraction)"
  },
  {
   "id": "2021-08",
@@ -1173,16 +1251,16 @@
   "provenance": "AI (Prompt 4), reviewed by Valen",
   "source_name": "Choose France 2021 press kit (DG Trésor), sec. III",
   "source_url": "https://www.tresor.economie.gouv.fr/Articles/e21012fa-faf8-4fad-93b8-691e130749df/files/a3e60b64-2522-490f-a9ef-93c4bf80e85e",
+  "additional_sources": [],
   "quotes": {
-   "amount": null,
+   "amount": "a prévu un investissement de 46 MEUR pour sa filiale Royal Canin sur ses deux usines de Cambrai (Hauts-de-France) et d’Aimargues (Occitanie) et sur son siège et laboratoire à Aimargues.",
    "jobs": null,
-   "commitment": null,
+   "commitment": "a prévu un investissement de 46 MEUR",
    "other": [
-    "a prévu un investissement",
-    "Mars investit également 18 MEUR sur le site d'Haguenau"
+    "Mars investit également 18 MEUR sur le site d’Haguenau (Grand Est)."
    ]
   },
-  "quote_status": "fragments quoted in Coder notes; not re-verified against the source text"
+  "quote_status": "verbatim from public source (verified against an independent extraction)"
  },
  {
   "id": "2021-09",
@@ -1209,16 +1287,14 @@
   "provenance": "Hand key (blind sample), corrected after review",
   "source_name": "Choose France 2021 press kit (DG Trésor), sec. III",
   "source_url": "https://www.tresor.economie.gouv.fr/Articles/e21012fa-faf8-4fad-93b8-691e130749df/files/a3e60b64-2522-490f-a9ef-93c4bf80e85e",
+  "additional_sources": [],
   "quotes": {
-   "amount": null,
-   "jobs": null,
-   "commitment": null,
-   "other": [
-    "permet le maintien de 150 emplois",
-    "reconstruit"
-   ]
+   "amount": "L’investissement de 50 MEUR permet le maintien de 150 emplois.",
+   "jobs": "L’investissement de 50 MEUR permet le maintien de 150 emplois.",
+   "commitment": "MONDELEZ (Etats Unis), géant de l’agroalimentaire, reconstruit son usine de Jussy",
+   "other": []
   },
-  "quote_status": "fragments quoted in Coder notes; not re-verified against the source text"
+  "quote_status": "verbatim from public source (verified against an independent extraction)"
  },
  {
   "id": "2021-10",
@@ -1243,16 +1319,14 @@
   "provenance": "Hand key (blind sample), corrected after review",
   "source_name": "Choose France 2021 press kit (DG Trésor), sec. III",
   "source_url": "https://www.tresor.economie.gouv.fr/Articles/e21012fa-faf8-4fad-93b8-691e130749df/files/a3e60b64-2522-490f-a9ef-93c4bf80e85e",
+  "additional_sources": [],
   "quotes": {
-   "amount": null,
-   "jobs": null,
-   "commitment": null,
-   "other": [
-    "investit 280 MEUR sur son site vosgien de Golbey",
-    "+50 salariés"
-   ]
+   "amount": "investit 280 MEUR sur son site vosgien de Golbey, afin de développer sa production à partir du papier de presse vers du papier ondulé pour l’emballage en transformant ses machines, les plus performantes en Europe.",
+   "jobs": "Cet investissement permet de renforcer de 50 salariés la plus grande filiale européenne du groupe (350 personnes).",
+   "commitment": "investit 280 MEUR sur son site vosgien de Golbey",
+   "other": []
   },
-  "quote_status": "fragments quoted in Coder notes; not re-verified against the source text"
+  "quote_status": "verbatim from public source (verified against an independent extraction)"
  },
  {
   "id": "2021-11",
@@ -1277,15 +1351,14 @@
   "provenance": "AI (Prompt 4), reviewed by Valen",
   "source_name": "Choose France 2021 press kit (DG Trésor), sec. III",
   "source_url": "https://www.tresor.economie.gouv.fr/Articles/e21012fa-faf8-4fad-93b8-691e130749df/files/a3e60b64-2522-490f-a9ef-93c4bf80e85e",
+  "additional_sources": [],
   "quotes": {
-   "amount": null,
+   "amount": "PROCTER & GAMBLE (Etats-Unis) annonce un nouvel investissement de 40 MEUR sur le site mondial de production et de R&D d’Amiens (Hauts-de-France)",
    "jobs": null,
-   "commitment": null,
-   "other": [
-    "annonce un nouvel investissement de 40 MEUR"
-   ]
+   "commitment": "annonce un nouvel investissement de 40 MEUR",
+   "other": []
   },
-  "quote_status": "fragments quoted in Coder notes; not re-verified against the source text"
+  "quote_status": "verbatim from public source (verified against an independent extraction)"
  },
  {
   "id": "2021-12",
@@ -1312,17 +1385,16 @@
   "provenance": "AI (Prompt 4), reviewed by Valen",
   "source_name": "Choose France 2021 press kit (DG Trésor), sec. III",
   "source_url": "https://www.tresor.economie.gouv.fr/Articles/e21012fa-faf8-4fad-93b8-691e130749df/files/a3e60b64-2522-490f-a9ef-93c4bf80e85e",
+  "additional_sources": [],
   "quotes": {
-   "amount": null,
-   "jobs": null,
-   "commitment": null,
+   "amount": "Dans ce contexte, les sites situés à Gron (Bourgogne-France-Comté) et Montereau (Ile-de-France) bénéficient d’un investissement de 40M€ pour développer des centres R&D et intensifier la production de câbles à haute tension dans le pays.",
+   "jobs": "Cet investissement prévoit 45 nouvelles embauches environ.",
+   "commitment": "bénéficient d’un investissement de 40M€",
    "other": [
-    "bénéficient d'un investissement",
-    "Fin juin 2021, Prysmian lancera... la production",
-    "Montereau"
+    "PRYSMIAN (Italie) Fin juin 2021, Prysmian lancera en France la production de câbles à courant continu pour la construction de trois couloirs d’acheminement d’énergie éolienne en Allemagne"
    ]
   },
-  "quote_status": "fragments quoted in Coder notes; not re-verified against the source text"
+  "quote_status": "verbatim from public source (verified against an independent extraction)"
  },
  {
   "id": "2021-13",
@@ -1349,16 +1421,14 @@
   "provenance": "AI (Prompt 4), reviewed by Valen",
   "source_name": "Choose France 2021 press kit (DG Trésor), sec. III",
   "source_url": "https://www.tresor.economie.gouv.fr/Articles/e21012fa-faf8-4fad-93b8-691e130749df/files/a3e60b64-2522-490f-a9ef-93c4bf80e85e",
+  "additional_sources": [],
   "quotes": {
-   "amount": null,
-   "jobs": null,
-   "commitment": null,
-   "other": [
-    "a choisi le site de Châteaubriant... pour investir 100 MEUR",
-    "le site"
-   ]
+   "amount": "et investir 100 MEUR dans la création de 10 nouvelles lignes de production de bouchons d’origine végétale, créant ainsi 30 nouveaux emplois.",
+   "jobs": "créant ainsi 30 nouveaux emplois.",
+   "commitment": "a choisi le site de Châteaubriant (Pays de la Loire) pour initier son ambitieuse feuille de route environnementale, et investir 100 MEUR",
+   "other": []
   },
-  "quote_status": "fragments quoted in Coder notes; not re-verified against the source text"
+  "quote_status": "verbatim from public source (verified against an independent extraction)"
  },
  {
   "id": "2021-14",
@@ -1383,16 +1453,14 @@
   "provenance": "AI (Prompt 4), reviewed by Valen",
   "source_name": "Choose France 2021 press kit (DG Trésor), sec. III",
   "source_url": "https://www.tresor.economie.gouv.fr/Articles/e21012fa-faf8-4fad-93b8-691e130749df/files/a3e60b64-2522-490f-a9ef-93c4bf80e85e",
+  "additional_sources": [],
   "quotes": {
-   "amount": null,
-   "jobs": null,
-   "commitment": null,
-   "other": [
-    "mobilisera un investissement de 62 MEUR sur trois ans",
-    "créera 250 emplois à terme"
-   ]
+   "amount": "unité mobilisera un investissement de 62 MEUR sur trois ans et créera 250 emplois à terme.",
+   "jobs": "unité mobilisera un investissement de 62 MEUR sur trois ans et créera 250 emplois à terme.",
+   "commitment": "a choisi la France pour son premier investissement à l’international et la mise en place d’une unité de production sur le site clé-en-main SaôneOr Bourgogne-Franche-Comté.",
+   "other": []
   },
-  "quote_status": "fragments quoted in Coder notes; not re-verified against the source text"
+  "quote_status": "verbatim from public source (verified against an independent extraction)"
  },
  {
   "id": "2021-15",
@@ -1417,16 +1485,14 @@
   "provenance": "AI (Prompt 4), reviewed by Valen",
   "source_name": "Choose France 2021 press kit (DG Trésor), sec. III",
   "source_url": "https://www.tresor.economie.gouv.fr/Articles/e21012fa-faf8-4fad-93b8-691e130749df/files/a3e60b64-2522-490f-a9ef-93c4bf80e85e",
+  "additional_sources": [],
   "quotes": {
-   "amount": null,
-   "jobs": null,
-   "commitment": null,
-   "other": [
-    "plan d'investissement de 40 MEUR sur trois ans, accompagné de 850 créations de postes",
-    "accélère son développement"
-   ]
+   "amount": "accélère son développement en France avec un plan d’investissement de 40 MEUR sur trois ans, accompagné de 850 créations de postes.",
+   "jobs": "accélère son développement en France avec un plan d’investissement de 40 MEUR sur trois ans, accompagné de 850 créations de postes.",
+   "commitment": "accélère son développement en France",
+   "other": []
   },
-  "quote_status": "fragments quoted in Coder notes; not re-verified against the source text"
+  "quote_status": "verbatim from public source (verified against an independent extraction)"
  },
  {
   "id": "2021-16",
@@ -1451,15 +1517,14 @@
   "provenance": "AI (Prompt 4), reviewed by Valen",
   "source_name": "Choose France 2021 press kit (DG Trésor), sec. III",
   "source_url": "https://www.tresor.economie.gouv.fr/Articles/e21012fa-faf8-4fad-93b8-691e130749df/files/a3e60b64-2522-490f-a9ef-93c4bf80e85e",
+  "additional_sources": [],
   "quotes": {
-   "amount": null,
-   "jobs": null,
-   "commitment": null,
-   "other": [
-    "va implanter en France un site innovant"
-   ]
+   "amount": "Cet investissement de 300M€ conduira à la création d’environ 2 000 emplois.",
+   "jobs": "Cet investissement de 300M€ conduira à la création d’environ 2 000 emplois.",
+   "commitment": "va implanter en France un site innovant",
+   "other": []
   },
-  "quote_status": "fragments quoted in Coder notes; not re-verified against the source text"
+  "quote_status": "verbatim from public source (verified against an independent extraction)"
  },
  {
   "id": "2021-17",
@@ -1486,16 +1551,18 @@
   "provenance": "AI (Prompt 4), reviewed by Valen",
   "source_name": "Choose France 2021 press kit (DG Trésor), sec. III",
   "source_url": "https://www.tresor.economie.gouv.fr/Articles/e21012fa-faf8-4fad-93b8-691e130749df/files/a3e60b64-2522-490f-a9ef-93c4bf80e85e",
+  "additional_sources": [],
   "quotes": {
-   "amount": null,
+   "amount": "investit 15 MEUR supplémentaires en France en 2021.",
    "jobs": null,
-   "commitment": null,
+   "commitment": "investit 15 MEUR supplémentaires",
    "other": [
-    "investit 15 MEUR supplémentaires en France en 2021",
-    "notamment"
+    "Cet investissement permettra notamment d’ouvrir 2 nouvelles lignes de production :",
+    "- A Sarlat, pour créer la seule production européenne d’aiguilles micro-chirurgicales grâce à une technologie laser – projet lauréat de l’AAP Résilience dans le cadre du plan France Relance, avec un potentiel de création de 5 nouveaux emplois ;",
+    "- Dans l’ensemble de ses établissements de néphrologie pour créer 80 lits supplémentaires d’ici 2023 – ce qui impliquera également la création de 20 postes supplémentaires d’infirmiers."
    ]
   },
-  "quote_status": "fragments quoted in Coder notes; not re-verified against the source text"
+  "quote_status": "verbatim from public source (verified against an independent extraction)"
  },
  {
   "id": "2021-18",
@@ -1520,15 +1587,14 @@
   "provenance": "AI (Prompt 4), reviewed by Valen",
   "source_name": "Choose France 2021 press kit (DG Trésor), sec. III",
   "source_url": "https://www.tresor.economie.gouv.fr/Articles/e21012fa-faf8-4fad-93b8-691e130749df/files/a3e60b64-2522-490f-a9ef-93c4bf80e85e",
+  "additional_sources": [],
   "quotes": {
-   "amount": null,
-   "jobs": null,
-   "commitment": null,
-   "other": [
-    "prévoit d'investir 175 MEUR sur 5 ans et de recruter 100 salariés"
-   ]
+   "amount": "BIOGEN (Etats Unis) prévoit d’investir 175 MEUR sur 5 ans et de recruter 100 salariés hautement qualifiés en science, ingénierie, data sciences et technologies digitales pour renforcer le hub mondial de Biogen Digital Health basé à Paris",
+   "jobs": "et de recruter 100 salariés",
+   "commitment": "prévoit d’investir 175 MEUR",
+   "other": []
   },
-  "quote_status": "fragments quoted in Coder notes; not re-verified against the source text"
+  "quote_status": "verbatim from public source (verified against an independent extraction)"
  },
  {
   "id": "2021-19",
@@ -1555,16 +1621,14 @@
   "provenance": "AI (Prompt 4), reviewed by Valen",
   "source_name": "Choose France 2021 press kit (DG Trésor), sec. III",
   "source_url": "https://www.tresor.economie.gouv.fr/Articles/e21012fa-faf8-4fad-93b8-691e130749df/files/a3e60b64-2522-490f-a9ef-93c4bf80e85e",
+  "additional_sources": [],
   "quotes": {
-   "amount": null,
-   "jobs": null,
-   "commitment": null,
-   "other": [
-    "a choisi son site de Lièpvre... pour implanter",
-    "Pérennisant ainsi cette activité et ses 170 emplois"
-   ]
+   "amount": "a choisi son site de Lièpvre (Grand Est), spécialisé en traitement des plaies et de l’incontinence, pour implanter une nouvelle ligne de production de pansements MediSet® pour diabétiques, pour un investissement total de 25MEUR.",
+   "jobs": "Pérennisant ainsi cette activité et ses 170 emplois",
+   "commitment": "a choisi son site de Lièpvre (Grand Est), spécialisé en traitement des plaies et de l’incontinence, pour implanter",
+   "other": []
   },
-  "quote_status": "fragments quoted in Coder notes; not re-verified against the source text"
+  "quote_status": "verbatim from public source (verified against an independent extraction)"
  },
  {
   "id": "2021-20",
@@ -1589,17 +1653,16 @@
   "provenance": "AI (Prompt 4), reviewed by Valen",
   "source_name": "Choose France 2021 press kit (DG Trésor), sec. III",
   "source_url": "https://www.tresor.economie.gouv.fr/Articles/e21012fa-faf8-4fad-93b8-691e130749df/files/a3e60b64-2522-490f-a9ef-93c4bf80e85e",
+  "additional_sources": [],
   "quotes": {
-   "amount": null,
-   "jobs": null,
-   "commitment": null,
+   "amount": "complète un investissement de 8 MEUR visant l’ajout de 30 lignes de fabrication de masques chirurgicaux d’ici l’été pour une production à terme de 60 millions d’unités sur le site de Lieusaint (Seine-et-Marne), créant ainsi 110 nouveaux emplois s’ajoutant aux 70 annoncés en 2020.",
+   "jobs": "créant ainsi 110 nouveaux emplois s’ajoutant aux 70 annoncés en 2020.",
+   "commitment": "complète un investissement de 8 MEUR",
    "other": [
-    "complète un investissement de 8 MEUR",
-    "d'ici l'été",
-    "s'ajoutant aux 70 annoncés en 2020"
+    "visant l’ajout de 30 lignes de fabrication de masques chirurgicaux d’ici l’été"
    ]
   },
-  "quote_status": "fragments quoted in Coder notes; not re-verified against the source text"
+  "quote_status": "verbatim from public source (verified against an independent extraction)"
  },
  {
   "id": "2021-21",
@@ -1624,15 +1687,14 @@
   "provenance": "AI (Prompt 4), reviewed by Valen",
   "source_name": "Choose France 2021 press kit (DG Trésor), sec. III",
   "source_url": "https://www.tresor.economie.gouv.fr/Articles/e21012fa-faf8-4fad-93b8-691e130749df/files/a3e60b64-2522-490f-a9ef-93c4bf80e85e",
+  "additional_sources": [],
   "quotes": {
-   "amount": null,
-   "jobs": null,
-   "commitment": null,
-   "other": [
-    "investit 175 MEUR et prévoit la création de 500 emplois"
-   ]
+   "amount": "investit 175 MEUR et prévoit la création de 500 emplois sur ses sites de bioproduction de Molsheim (67) et Martillac (33).",
+   "jobs": "investit 175 MEUR et prévoit la création de 500 emplois sur ses sites de bioproduction de Molsheim (67) et Martillac (33).",
+   "commitment": "investit 175 MEUR",
+   "other": []
   },
-  "quote_status": "fragments quoted in Coder notes; not re-verified against the source text"
+  "quote_status": "verbatim from public source (verified against an independent extraction)"
  },
  {
   "id": "2021-22",
@@ -1657,15 +1719,15 @@
   "provenance": "AI (Prompt 4), reviewed by Valen",
   "source_name": "Choose France 2021 press kit (DG Trésor), sec. III",
   "source_url": "https://www.tresor.economie.gouv.fr/Articles/e21012fa-faf8-4fad-93b8-691e130749df/files/a3e60b64-2522-490f-a9ef-93c4bf80e85e",
+  "additional_sources": [],
   "quotes": {
-   "amount": null,
+   "amount": "NOVO NORDISK (Danemark) annonce un investissement de 50 MEUR sur son site de Chartres, qui produit de l’insuline pour 8 millions de patients diabétiques dans 85 pays.",
    "jobs": null,
-   "commitment": null,
+   "commitment": "annonce un investissement de 50 MEUR",
    "other": [
-    "annonce un investissement de 50 MEUR sur son site de Chartres",
-    "par ailleurs"
+    "Cet investissement supplémentaire, sur la période 2021-2022, va permettre, en plus des produits insuliniques fabriqués historiquement, l’installation d’une ligne de production dédiée à l’assemblage et au conditionnement d’un nouveau traitement indiqué dans la prise en charge du diabète de type 2."
    ]
   },
-  "quote_status": "fragments quoted in Coder notes; not re-verified against the source text"
+  "quote_status": "verbatim from public source (verified against an independent extraction)"
  }
 ]

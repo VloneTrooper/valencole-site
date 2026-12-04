@@ -215,9 +215,9 @@
 
 <script>
 /* ===== VALIDATION FIGURES: the single place to update after the numbers freeze.
-   Source: build/numbers/numbers.csv (recomputed by score.py from the locked validation tabs). */
+   Source: build/numbers/numbers_FROZEN.csv (frozen 2026-12-03; score.py + score_raw.py). */
 const VALIDATION = {
-  status: "Draft figures, pending the numbers freeze",
+  status: "Figures frozen 3 Dec 2026; each one re-scored field by field against the saved AI output",
   blind2019: { agree: 58, of: 72, passMark: 0.80, afterReview: { agree: 68, of: 72 } },
   blind2021: { agree: 39, of: 45, note: "both prompt versions" },
   promptsIdentical: { agree: 192, of: 198 },
@@ -252,6 +252,7 @@ function renderValidation() {
   document.getElementById("val-notes").textContent =
     `Raw scores compare the AI with the hand-coded answers exactly as they were locked; after-review scores count a field as right once the disagreement was settled against the codebook and the French text, and are reported alongside, never instead. ` +
     `${v.blindRows} announcements (${v.blindFields} fields) were coded blind, before any AI output was seen. ` +
+    `Leaving out fields both sides left blank, agreement was 72.0% in 2019 (36 of 50) and 82.9% in 2021 (29 of 35); the raw figures above are the pre-registered headline. ` +
     `The 2021 sample was hand-coded before either prompt ran; its comparison sheet was locked afterwards. The 2018 cohort was used to write and tune the rules, so it is not counted as a test.`;
 }
 
