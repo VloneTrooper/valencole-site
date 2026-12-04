@@ -24,37 +24,196 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Courier+Prime:wght@400;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
 <style>
-  /* Page-specific. Chart series: reference palette slots 1–3, validated for CVD and
-     normal vision on this site's surfaces (light #f4f3ee, dark #0b0b0c). */
+  /* Page-specific. Dossier look: black/white ink for the map and paper; the site's
+     lime/pink for interaction, filters and the assistant. Chart series s1–s3 are the
+     validated slots from the previous version (light #f4f3ee, dark #0b0b0c). */
   :root, :root[data-mode="light"] {
     --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --seg-ink: #0c0c0d;
     --soft: rgba(12,12,13,.06); --warn-bg: #fff2c2; --warn-ink: #5a4300;
+    --shade: rgba(12,12,13,.55);
   }
   :root[data-mode="dark"] {
     --s1: #3987e5; --s2: #d95926; --s3: #199e70; --seg-ink: #0b0b0c;
     --soft: rgba(242,242,236,.07); --warn-bg: #3a3000; --warn-ink: #ffe38a;
+    --shade: rgba(242,242,236,.45);
   }
-  .wide { max-width: 64rem; }
-  .sec { margin: 3rem 0 0; }
-  .sec > h2 { margin: 0 0 .9rem; font-stretch: 112%; font-weight: 700; font-size: 1.25em; }
-  .mono { font-family: var(--mono); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; }
+  :root { --type: 'Courier Prime', 'Courier New', ui-monospace, monospace; }
+  [hidden] { display: none !important; }
+  .wide { max-width: 72rem; }
   .muted { color: var(--muted); }
-  .draft { display: inline-block; margin: 0 0 1rem; padding: .35em .6em .3em; background: var(--warn-bg); color: var(--warn-ink);
-           font-family: var(--mono); font-size: .66rem; letter-spacing: .1em; text-transform: uppercase; }
+  .tw { font-family: var(--type); letter-spacing: .06em; text-transform: uppercase; }
+  .hatch-bg { background-image: repeating-linear-gradient(135deg, var(--ink) 0 1px, transparent 1px 6px); }
 
-  /* stat tiles */
-  .stats { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .6rem; }
-  .stat { border: 1px solid var(--rule); padding: .9rem 1rem 1rem; display: flex; flex-direction: column; gap: .35rem; }
-  .stat .k { font-family: var(--mono); font-size: .66rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); line-height: 1.5; }
-  .stat .v { font-stretch: 112%; font-weight: 800; font-size: 2rem; line-height: 1; }
-  .stat .d { font-size: .9rem; color: var(--muted); line-height: 1.4; }
-  @media (min-width: 40rem) { .stats { grid-template-columns: repeat(4, minmax(0,1fr)); } }
+  /* ---------- header ---------- */
+  .file-line { display: flex; flex-wrap: wrap; gap: .3rem 1rem; align-items: center; margin: 0 0 .6rem; font-family: var(--type); font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; }
+  .file-line .stamp { border: 2px solid var(--ink); padding: .15em .5em .05em; transform: rotate(-2deg); font-weight: 700; }
+  .oneliner { font-size: 1.05rem; max-width: 60ch; margin: .4rem 0 0; }
+
+  /* ---------- tabs ---------- */
+  .tabs { display: flex; gap: 0; margin: 1.2rem 0 0; border-bottom: 2px solid var(--ink); overflow-x: auto; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tabs button { font-family: var(--type); font-size: .85rem; letter-spacing: .06em; text-transform: uppercase; color: var(--ink);
+    background: var(--paper); border: 2px solid var(--ink); border-bottom: 0; margin: 0 -2px 0 0; padding: .55em .9em .4em; cursor: pointer; white-space: nowrap; }
+  .tabs button .n { color: var(--muted); margin-right: .35em; }
+  .tabs button[aria-selected="true"] { background: var(--ink); color: var(--paper); }
+  .tabs button[aria-selected="true"] .n { color: var(--paper); opacity: .7; }
+  .tabs button:hover:not([aria-selected="true"]) { background: var(--lime); color: #0c0c0d; }
+  .tabs button:focus-visible { outline: 3px solid var(--pink); outline-offset: -3px; }
+  [role="tabpanel"] { padding-top: 1.2rem; }
+  [role="tabpanel"]:focus { outline: none; }
+
+  /* ---------- filters ---------- */
+  .filterbar { margin: 1rem 0 0; }
+  .filterbar > summary { cursor: pointer; font-family: var(--type); font-size: .85rem; letter-spacing: .06em; text-transform: uppercase; display: inline-flex; gap: .5rem; align-items: center; }
+  .filterbar > summary .on { background: var(--pink); color: #fff; padding: .05em .45em; font-size: .75rem; }
+  .filters { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .5rem; margin: .7rem 0 .4rem; }
+  @media (min-width: 40rem) { .filters { grid-template-columns: repeat(4, minmax(0,1fr)); } }
+  @media (min-width: 60rem) { .filters { grid-template-columns: repeat(7, minmax(0,1fr)); } }
+  .filters label { display: flex; flex-direction: column; gap: .2rem; font-family: var(--type); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .filters select, .filters input, .ask textarea {
+    font: inherit; font-size: .9rem; letter-spacing: 0; text-transform: none; color: var(--ink); background: var(--paper);
+    border: 1px solid var(--rule); border-radius: 0; padding: .4rem .45rem; min-width: 0; width: 100%; }
+  .filters select:focus-visible, .filters input:focus-visible, .ask textarea:focus-visible { outline: 2px solid var(--pink); outline-offset: 1px; }
+  .filters .active select, .filters .active input { background: var(--lime); color: #0c0c0d; border-color: #0c0c0d; }
+  .count-line { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem 1rem; margin: .3rem 0 0; font-family: var(--type); font-size: .82rem; letter-spacing: .04em; text-transform: uppercase; }
+  .linkbtn { background: none; border: 0; padding: 0; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
+
+  /* ---------- map ---------- */
+  .map-grid { display: grid; gap: 1.8rem; }
+  @media (min-width: 56rem) { .map-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: start; } }
+  .map-stage { position: relative; padding: .5rem 0 0; }
+  .slab { transform: perspective(1600px) rotateX(14deg) rotateZ(-1.5deg); transform-origin: 50% 65%; }
+  @media (max-width: 40rem) { .slab { transform: perspective(1200px) rotateX(8deg) rotateZ(-1deg); } }
+  #cfmap { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 18px 14px rgba(0,0,0,.14)); }
+  #cfmap .face { fill: var(--paper); stroke: var(--ink); stroke-width: 2.2; stroke-linejoin: round; }
+  #cfmap .thick { fill: var(--ink); stroke: var(--ink); stroke-width: 2.2; stroke-linejoin: round; }
+  #cfmap .shadow { fill: url(#hs); stroke: none; }
+  #cfmap .region { cursor: pointer; }
+  #cfmap .region .base { fill: var(--paper); stroke: none; transition: fill .12s; }
+  #cfmap .region .ink { stroke: var(--ink); stroke-width: 1.6; stroke-linejoin: round; pointer-events: none; }
+  #cfmap .region:hover .base, #cfmap .region:focus-visible .base { fill: var(--lime); }
+  #cfmap .region.sel .base { fill: var(--pink); }
+  #cfmap .region:focus { outline: none; }
+  #cfmap .region:focus-visible .ink { stroke-width: 4; }
+  :root[data-mode="dark"] #cfmap .region:hover .ink, :root[data-mode="dark"] #cfmap .region.sel .ink,
+  :root[data-mode="dark"] #cfmap .region:focus-visible .ink { stroke: #0c0c0d; }
+  #cfmap .lbl { pointer-events: none; }
+  #cfmap .lbl rect { fill: var(--paper); stroke: var(--ink); stroke-width: 1.6; }
+  #cfmap .lbl text { fill: var(--ink); font-family: var(--type); font-weight: 700; font-size: 24px; text-anchor: middle; dominant-baseline: central; }
+  .hp line { stroke: var(--ink); }
+  .map-foot { display: flex; flex-wrap: wrap; gap: .8rem 1.4rem; align-items: center; justify-content: space-between; margin: 1rem 0 0; }
+  .key { display: flex; flex-wrap: wrap; gap: .3rem .9rem; font-family: var(--type); font-size: .78rem; letter-spacing: .04em; text-transform: uppercase; align-items: center; }
+  .key span { display: inline-flex; align-items: center; gap: .35rem; }
+  .sw { width: 22px; height: 15px; border: 1.5px solid var(--ink); display: inline-block; vertical-align: middle; flex: none; }
+  .btn-ink { font-family: var(--type); font-size: .85rem; letter-spacing: .05em; text-transform: uppercase; color: var(--ink); background: var(--paper);
+    border: 2px solid var(--ink); padding: .5em .8em .4em; cursor: pointer; box-shadow: 4px 4px 0 var(--ink); }
+  .btn-ink:hover { background: var(--lime); color: #0c0c0d; }
+  .btn-ink:focus-visible { outline: 3px solid var(--pink); outline-offset: 2px; }
+  .btn-ink:active { transform: translate(2px,2px); box-shadow: 2px 2px 0 var(--ink); }
+
+  /* ---------- dossier ---------- */
+  .dossier { border: 2px solid var(--ink); background: var(--paper); position: relative; box-shadow: 8px 8px 0 var(--shade); margin-top: 14px; }
+  .dossier::before { content: ""; position: absolute; left: 1.2rem; top: -14px; width: 7rem; height: 12px; border: 2px solid var(--ink); border-bottom: 0; background: var(--paper); }
+  .d-head { padding: .9rem 1rem .8rem; border-bottom: 2px solid var(--ink); display: grid; gap: .3rem; }
+  .d-head .tw { font-size: .78rem; color: var(--muted); }
+  .d-head h2 { margin: 0; font-stretch: 112%; font-weight: 800; font-size: 1.5rem; line-height: 1.1; }
+  .d-head .row-line { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; justify-content: space-between; }
+  .d-stamp { justify-self: start; font-family: var(--type); font-weight: 700; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; border: 2px solid var(--ink); padding: .1em .45em 0; transform: rotate(-3deg); display: inline-block; }
+  .d-body { padding: .8rem 1rem 1rem; max-height: 70vh; overflow: auto; }
+  @media (max-width: 56rem) { .d-body { max-height: none; } }
+  .d-empty { font-family: var(--type); font-size: .95rem; margin: .2rem 0 .6rem; }
+  .index { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+  .index li { border-bottom: 1px dashed var(--rule); }
+  .index button { width: 100%; display: grid; grid-template-columns: auto 1fr auto; gap: .7rem; align-items: center; text-align: left; background: none; border: 0;
+    padding: .55rem .2rem; color: var(--ink); font: inherit; cursor: pointer; }
+  .index button:hover, .index button:focus-visible { background: var(--lime); color: #0c0c0d; outline: none; }
+  .index button .c { font-family: var(--type); font-weight: 700; }
+  .index button[data-zero] { color: var(--muted); }
+
+  /* ---------- file cards (rows) ---------- */
+  .rows { display: grid; gap: .5rem; }
+  details.row { border: 1.5px solid var(--ink); background: var(--paper); }
+  details.row > summary { list-style: none; cursor: pointer; padding: .65rem .8rem; display: grid; grid-template-columns: 1fr auto; gap: .2rem .8rem; }
+  details.row > summary::-webkit-details-marker { display: none; }
+  details.row > summary:hover { background: var(--soft); }
+  details.row > summary:focus-visible { outline: 2px solid var(--pink); outline-offset: -2px; }
+  details.row[open] > summary { background: var(--ink); color: var(--paper); }
+  details.row[open] > summary .id, details.row[open] > summary .r-meta { color: var(--paper); opacity: .75; }
+  .r-title { font-weight: 700; }
+  .r-title .id { font-family: var(--type); font-size: .8rem; font-weight: 700; color: var(--muted); margin-right: .5rem; letter-spacing: .04em; }
+  .r-figs { font-family: var(--type); font-size: .85rem; text-align: right; white-space: nowrap; }
+  .r-meta { grid-column: 1 / -1; font-size: .85rem; color: var(--muted); }
+  .r-body { padding: .4rem .8rem 1rem; }
+  blockquote.q { margin: .7rem 0 0; padding: .65rem .8rem; border-left: 5px solid var(--lime); background: var(--soft); font-family: var(--type); font-size: .98rem; overflow-wrap: anywhere; }
+  .prov { margin: .8rem 0 0; padding: .6rem .7rem; border: 1.5px dashed var(--ink); }
+  .prov .tw { font-size: .72rem; color: var(--muted); display: block; margin-bottom: .3rem; }
+  .kv { display: grid; grid-template-columns: 9rem 1fr; gap: .25rem .8rem; font-size: .9rem; margin: .4rem 0 0; }
+  .kv dt { font-family: var(--type); font-size: .74rem; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); padding-top: .15rem; }
+  .kv dd { margin: 0; overflow-wrap: anywhere; }
+  @media (max-width: 30rem) { .kv { grid-template-columns: 1fr; } .kv dd { margin-bottom: .35rem; } }
+  details.more { margin-top: .7rem; }
+  details.more > summary { cursor: pointer; font-family: var(--type); font-size: .78rem; letter-spacing: .05em; text-transform: uppercase; }
+  .badge { display: inline-block; padding: .25em .5em .2em; font-family: var(--mono); font-size: .62rem; letter-spacing: .08em; text-transform: uppercase; line-height: 1.2; }
+  .badge.ok { background: var(--chip-bg); color: var(--chip-ink); }
+  .badge.unv { background: var(--warn-bg); color: var(--warn-ink); }
+  .tagrow { display: flex; flex-wrap: wrap; gap: .3rem; }
+  .tagrow .badge { background: var(--soft); color: var(--ink); border: 1px solid var(--rule); }
+  .src a { color: var(--hl-ink); background: var(--hl); font-weight: 600; text-decoration: none; padding: .02em .1em; }
+
+  /* ---------- drawer ---------- */
+  .scrim { position: fixed; inset: 0; background: rgba(0,0,0,.35); z-index: 30; }
+  .drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(28rem, 94vw); z-index: 31; background: var(--paper); border-left: 3px solid var(--ink);
+    display: flex; flex-direction: column; box-shadow: -10px 0 0 var(--shade); transform: translateX(105%); transition: transform .22s ease-out; }
+  .drawer.open { transform: none; }
+  @media (prefers-reduced-motion: reduce) { .drawer { transition: none; } }
+  .drawer .d-body { max-height: none; flex: 1; }
+  .drawer h3 { font-family: var(--type); font-size: .9rem; letter-spacing: .06em; text-transform: uppercase; margin: 1.2rem 0 .5rem; padding-bottom: .2rem; border-bottom: 1.5px solid var(--ink); }
+  .drawer h3:first-child { margin-top: 0; }
+  .x { background: none; border: 2px solid var(--ink); color: var(--ink); font-family: var(--type); font-size: .8rem; padding: .25em .55em .15em; cursor: pointer; text-transform: uppercase; }
+  .x:hover, .x:focus-visible { background: var(--lime); color: #0c0c0d; outline: none; }
+
+  /* ---------- method ---------- */
+  .m-sec { margin: 2.8rem 0 0; }
+  .m-sec:first-child { margin-top: .4rem; }
+  .m-sec > h2 { margin: 0 0 .9rem; font-stretch: 112%; font-weight: 800; font-size: 1.35em; display: flex; gap: .6rem; align-items: baseline; }
+  .m-sec > h2 .tw { font-size: .8rem; font-weight: 700; color: var(--muted); }
+  .m-sec p { max-width: 70ch; }
   .fine { font-size: .9rem; color: var(--muted); margin: .9rem 0 0; max-width: 70ch; }
+  .timeline { list-style: none; margin: 0; padding: 0 0 0 1.1rem; border-left: 2px solid var(--ink); display: grid; gap: .75rem; max-width: 70ch; }
+  .timeline li { position: relative; display: grid; gap: .1rem; }
+  .timeline li::before { content: ""; position: absolute; left: calc(-1.1rem - 7px); top: .3rem; width: 10px; height: 10px; background: var(--paper); border: 2px solid var(--ink); }
+  .timeline li.next::before { background: var(--ink); }
+  .timeline .when { font-family: var(--type); font-size: .8rem; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+  .ladder { display: grid; gap: 1.2rem; margin-top: 1.2rem; }
+  @media (min-width: 48rem) { .ladder { grid-template-columns: repeat(3, minmax(0,1fr)); align-items: start; } .ladder .rung:nth-child(1) { margin-top: 5rem; } .ladder .rung:nth-child(2) { margin-top: 2.5rem; } }
+  .rung { border: 2px solid var(--ink); background: var(--paper); box-shadow: 6px 6px 0 var(--shade); }
+  .rung .top { height: 12px; border-bottom: 2px solid var(--ink); }
+  .rung .in { padding: .8rem .9rem 1rem; display: grid; gap: .35rem; }
+  .rung .step { font-family: var(--type); font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .rung .big { font-stretch: 112%; font-weight: 800; font-size: 2.2rem; line-height: 1; }
+  .rung .big small { font-family: var(--type); font-size: .8rem; font-weight: 700; letter-spacing: .04em; margin-left: .4rem; text-transform: uppercase; }
+  .rung ul { margin: .2rem 0 0; padding-left: 1.1rem; font-size: .9rem; }
+  .rung .sub { font-size: .88rem; color: var(--muted); }
+  .stamp-pass { justify-self: start; font-family: var(--type); font-weight: 700; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; border: 2px solid #0c0c0d; padding: .1em .45em 0; transform: rotate(-3deg); background: var(--lime); color: #0c0c0d; }
+  .agree-line { margin: 1.4rem 0 0; padding: .7rem .9rem; border: 2px dashed var(--ink); font-size: .95rem; max-width: none !important; }
+  .draft { display: inline-block; margin: .9rem 0 0; padding: .35em .6em .3em; background: var(--warn-bg); color: var(--warn-ink);
+           font-family: var(--mono); font-size: .66rem; letter-spacing: .1em; text-transform: uppercase; }
+  .wrong { margin: 0; padding: 0; display: grid; gap: .6rem; counter-reset: w; }
+  .wrong li { list-style: none; border: 1.5px solid var(--ink); padding: .6rem .8rem; display: grid; gap: .45rem; counter-increment: w; }
+  @media (min-width: 48rem) { .wrong li { grid-template-columns: 2.2rem 1fr 1fr 1fr; gap: .9rem; align-items: start; } }
+  .wrong li::before { content: counter(w, decimal-leading-zero); font-family: var(--type); font-weight: 700; }
+  .wrong .c { font-size: .92rem; }
+  .wrong .c i { display: block; font-style: normal; font-family: var(--type); font-size: .72rem; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+  .wrong .c.fix { border-left: 4px solid var(--lime); padding-left: .55rem; }
+  .caught { margin: 0; padding: 0; list-style: none; display: grid; gap: .8rem 1.4rem; }
+  @media (min-width: 48rem) { .caught { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+  .caught li { border-top: 2px solid var(--ink); padding: .5rem 0 0; }
+  .caught b { display: block; font-family: var(--type); letter-spacing: .04em; text-transform: uppercase; font-size: .86rem; margin-bottom: .15rem; }
 
-  /* chart */
+  /* chart (kept from v1) */
   .legend { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; margin: 0 0 .9rem; font-size: .9rem; }
   .legend span { display: inline-flex; align-items: center; gap: .45rem; }
   .legend i { width: .8rem; height: .8rem; border-radius: 2px; display: inline-block; }
@@ -69,51 +228,20 @@
   .seg:last-child { border-radius: 0 4px 4px 0; }
   .seg:focus-visible { outline: 2px solid var(--pink); }
   .bar-total { font-family: var(--mono); font-size: .75rem; color: var(--muted); align-self: center; padding-left: .5rem; white-space: nowrap; }
-  .tip { position: fixed; z-index: 20; pointer-events: none; padding: .45rem .6rem; background: var(--ink); color: var(--paper);
-         font-size: .82rem; line-height: 1.35; max-width: 16rem; display: none; }
+  .tip { position: fixed; z-index: 40; pointer-events: none; padding: .45rem .6rem; background: var(--ink); color: var(--paper);
+         font-size: .82rem; line-height: 1.35; max-width: 16rem; display: none; font-family: var(--type); }
   table.plain { border-collapse: collapse; font-size: .88rem; margin-top: .6rem; }
   table.plain th, table.plain td { border-bottom: 1px solid var(--rule); padding: .35rem .7rem .35rem 0; text-align: left; }
   table.plain td.n, table.plain th.n { text-align: right; }
-  details.view > summary { cursor: pointer; font-family: var(--mono); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; margin-top: 1rem; }
+  details.view > summary { cursor: pointer; font-family: var(--type); font-size: .78rem; letter-spacing: .05em; text-transform: uppercase; margin-top: 1rem; }
 
-  /* filters + rows */
-  .filters { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .5rem; margin: 0 0 .9rem; }
-  @media (min-width: 40rem) { .filters { grid-template-columns: repeat(4, minmax(0,1fr)); } }
-  @media (min-width: 60rem) { .filters { grid-template-columns: repeat(7, minmax(0,1fr)); } }
-  .filters label { display: flex; flex-direction: column; gap: .2rem; font-family: var(--mono); font-size: .62rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-  .filters select, .filters input, .ask textarea {
-    font: inherit; font-size: .9rem; letter-spacing: 0; text-transform: none; color: var(--ink); background: var(--paper);
-    border: 1px solid var(--rule); border-radius: 0; padding: .4rem .45rem; min-width: 0; width: 100%; }
-  .count-line { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem 1rem; margin: 0 0 .6rem; }
-  .linkbtn { background: none; border: 0; padding: 0; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
-  .rows { display: grid; gap: .4rem; }
-  details.row { border: 1px solid var(--rule); }
-  details.row > summary { list-style: none; cursor: pointer; padding: .7rem .85rem; display: grid; grid-template-columns: 1fr auto; gap: .2rem .8rem; }
-  details.row > summary::-webkit-details-marker { display: none; }
-  details.row[open] > summary { background: var(--soft); }
-  .r-title { font-weight: 700; }
-  .r-title .id { font-family: var(--mono); font-size: .72rem; font-weight: 500; color: var(--muted); margin-right: .5rem; }
-  .r-figs { font-family: var(--mono); font-size: .78rem; text-align: right; white-space: nowrap; }
-  .r-meta { grid-column: 1 / -1; font-size: .85rem; color: var(--muted); }
-  .r-body { padding: .2rem .85rem 1rem; }
-  .kv { display: grid; grid-template-columns: 9.5rem 1fr; gap: .25rem .8rem; font-size: .9rem; margin: .6rem 0 0; }
-  .kv dt { font-family: var(--mono); font-size: .64rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding-top: .2rem; }
-  .kv dd { margin: 0; overflow-wrap: anywhere; }
-  @media (max-width: 30rem) { .kv { grid-template-columns: 1fr; } .kv dd { margin-bottom: .35rem; } }
-  blockquote.q { margin: .8rem 0 0; padding: .6rem .8rem; border-left: 4px solid var(--lime); background: var(--soft); font-style: italic; overflow-wrap: anywhere; }
-  .badge { display: inline-block; padding: .25em .5em .2em; font-family: var(--mono); font-size: .62rem; letter-spacing: .08em; text-transform: uppercase; line-height: 1.2; }
-  .badge.ok { background: var(--chip-bg); color: var(--chip-ink); }
-  .badge.unv { background: var(--warn-bg); color: var(--warn-ink); }
-  .tagrow { display: flex; flex-wrap: wrap; gap: .3rem; }
-  .tagrow .badge { background: var(--soft); color: var(--ink); border: 1px solid var(--rule); }
-  .src a { color: var(--hl-ink); background: var(--hl); font-weight: 600; text-decoration: none; padding: .02em .1em; }
-
-  /* assistant */
-  .ask { border: 1px solid var(--rule); padding: 1rem; }
+  /* ---------- assistant (palette unchanged) ---------- */
+  .ask { border: 2px solid var(--ink); padding: 1rem; max-width: 48rem; box-shadow: 8px 8px 0 var(--pink); }
   .ask form { display: grid; gap: .5rem; }
   .ask textarea { min-height: 4.5rem; resize: vertical; }
   .ask button[type=submit] { justify-self: start; font-family: var(--mono); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase;
     padding: .6em 1em; background: var(--chip-bg); color: var(--chip-ink); border: 0; cursor: pointer; }
+  .ask button[type=submit]:hover:not([disabled]) { background: var(--pink); color: #fff; }
   .ask button[disabled] { opacity: .5; cursor: wait; }
   .thread { display: grid; gap: .8rem; margin-top: 1rem; }
   .msg { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.5; }
@@ -148,58 +276,115 @@
   </nav>
 
   <header class="page-head">
-    <p class="hi">Project · Choose France 2018–2021</p>
+    <p class="file-line"><span>File CF / 2018–2021</span><span class="stamp">Public sources</span><span id="file-count">49 announcements</span></p>
     <h1>Announcement to Deployment</h1>
-    <p class="lede">Every year at the Choose France summit, foreign companies pledge billions of euros and thousands of jobs in France. Some of those pledges are new money and firm decisions; some are re-announcements, hiring plans or figures with no decision attached. This panel turns 49 of those announcements into structured, comparable records, each one traceable to the French sentence it came from.</p>
+    <!-- DRAFT one-liner: Valen to rewrite -->
+    <p class="oneliner">Where 49 Choose France investment pledges (2018–2021) said they would land, coded from the French text and checked by hand. Pick a region to open its file.</p>
   </header>
 
-  <section class="prose" aria-labelledby="what">
-    <h2 id="what">What this is</h2>
-    <p>Each row is one announcement from the 2018, 2019, 2020 or 2021 summit, coded on nine fields: project type, whether it is in scope as a physical investment, amount, amount qualifier, jobs, jobs qualifier, site, stated timeline and how firmly the pledge is worded. The rules are written down in a codebook (for example, "environ 60 millions" is coded 60, <em>about</em>; a figure with no decision verb is <em>unqualified</em>), and the coding follows only the words of the announcement, never later news.</p>
-    <p>The coding was done by an AI model (Claude) following that codebook, but only after a blind test showed it could: a sample of announcements was coded by hand first, without seeing the AI's answers, and the two were compared field by field. Every row was then reviewed by a person, and every disagreement was settled against the codebook and the French source.</p>
-    <p><strong>What it does not show yet:</strong> whether the projects were built. Outcome tracking is the next phase.</p>
-  </section>
+  <div class="tabs" role="tablist" aria-label="Sections">
+    <button role="tab" id="t-map" aria-controls="p-map" aria-selected="true"><span class="n">01</span>Map</button>
+    <button role="tab" id="t-register" aria-controls="p-register" aria-selected="false" tabindex="-1"><span class="n">02</span>Register</button>
+    <button role="tab" id="t-method" aria-controls="p-method" aria-selected="false" tabindex="-1"><span class="n">03</span>Method</button>
+    <button role="tab" id="t-ask" aria-controls="p-ask" aria-selected="false" tabindex="-1"><span class="n">04</span>Ask the data</button>
+  </div>
 
-  <section class="sec" aria-labelledby="val">
-    <h2 id="val">How well the AI followed the rules</h2>
-    <p class="draft" id="val-status"></p>
-    <div class="stats" id="stats"></div>
-    <p class="fine" id="val-notes"></p>
-  </section>
-
-  <section class="sec" aria-labelledby="dis">
-    <h2 id="dis">Where the disagreements came from</h2>
-    <p class="fine" style="margin-top:0">Every field where the AI and the hand-coded answer differed, by who turned out to be wrong after checking the French source. Most misses were the human coder's, on mechanical rules (timelines, hedge words, spellings, scope).</p>
-    <div class="legend" id="legend"></div>
-    <div class="bars" id="bars" role="list"></div>
-    <details class="view"><summary>Table view</summary><div id="dis-table"></div></details>
-  </section>
-
-  <section class="sec" aria-labelledby="panel">
-    <h2 id="panel">The 49 announcements</h2>
+  <details class="filterbar" id="filterbar">
+    <summary>Filters <span class="on" id="f-on" hidden></span></summary>
     <div class="filters" id="filters"></div>
-    <div class="count-line"><span class="mono" id="count" aria-live="polite"></span><button class="linkbtn mono" id="reset" type="button">Reset filters</button></div>
+  </details>
+  <div class="count-line" id="count-wrap"><span id="count" aria-live="polite"></span><button class="linkbtn" id="reset" type="button">Reset filters</button></div>
+
+  <!-- ===== 01 MAP ===== -->
+  <section role="tabpanel" id="p-map" aria-labelledby="t-map" tabindex="-1">
+    <div class="map-grid">
+      <div class="map-stage">
+        <div class="slab"><svg id="cfmap" role="group" aria-label="Map of France by region. Hatching gets denser with more announcements."></svg></div>
+        <div class="map-foot">
+          <div class="key" id="key"></div>
+          <button class="btn-ink" id="nofix-btn" type="button" aria-haspopup="dialog">No fixed location · <span id="nofix-n">–</span></button>
+        </div>
+      </div>
+      <div class="dossier" id="dossier" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ===== 02 REGISTER ===== -->
+  <section role="tabpanel" id="p-register" aria-labelledby="t-register" tabindex="-1" hidden>
     <div class="rows" id="rows"></div>
   </section>
 
-  <section class="sec" aria-labelledby="asst">
-    <h2 id="asst">Ask the data</h2>
+  <!-- ===== 03 METHOD ===== -->
+  <section role="tabpanel" id="p-method" aria-labelledby="t-method" tabindex="-1" hidden>
+
+    <!-- DRAFT prose throughout this tab: Valen to rewrite in his own voice -->
+    <section class="m-sec" aria-labelledby="m-what">
+      <h2 id="m-what"><span class="tw">§1</span>What this is</h2>
+      <p>Every year at the Choose France summit, foreign companies pledge billions of euros and thousands of jobs in France. Some of those pledges are new money and firm decisions; some are re-announcements, hiring plans or figures with no decision attached. This panel turns 49 of those announcements into structured, comparable records, each one traceable to the French sentence it came from.</p>
+      <p>Each row is one announcement from the 2018, 2019, 2020 or 2021 summit, coded on nine fields: project type, whether it is in scope as a physical investment, amount, amount qualifier, jobs, jobs qualifier, site, stated timeline and how firmly the pledge is worded. The rules are written down in a codebook (for example, "environ 60 millions" is coded 60, <em>about</em>; a figure with no decision verb is <em>unqualified</em>), and the coding follows only the words of the announcement, never later news.</p>
+      <p>The coding was done by an AI model following that codebook, but only after a blind test showed it could: a sample of announcements was coded by hand first, without seeing the AI's answers, and the two were compared field by field. Every row was then reviewed by a person, and every disagreement was settled against the codebook and the French source.</p>
+      <p><strong>What it does not show yet:</strong> whether the projects were built. Outcome tracking is the next phase.</p>
+    </section>
+
+    <section class="m-sec" aria-labelledby="m-time">
+      <h2 id="m-time"><span class="tw">§2</span>How it was built</h2>
+      <ol class="timeline" id="timeline"></ol>
+    </section>
+
+    <section class="m-sec" aria-labelledby="m-ladder">
+      <h2 id="m-ladder"><span class="tw">§3</span>Validation ladder</h2>
+      <p>Each step tested the AI on text further from where its rules were written. Raw scores compare the AI with the hand-coded answers exactly as they were locked; after-review scores count a field as right once the disagreement was settled against the codebook and the French text. They are reported side by side, never one instead of the other.</p>
+      <div class="ladder" id="ladder"></div>
+      <p class="agree-line" id="agree-line"></p>
+      <p class="draft" id="val-status"></p>
+    </section>
+
+    <section class="m-sec" aria-labelledby="m-dis">
+      <h2 id="m-dis"><span class="tw">§4</span>Where the disagreements came from</h2>
+      <p class="fine" style="margin-top:0">Every field where the AI and the hand-coded answer differed, by who turned out to be wrong after checking the French source. Most misses were the human coder's, on mechanical rules (timelines, hedge words, spellings, scope).</p>
+      <div class="legend" id="legend"></div>
+      <div class="bars" id="bars" role="list"></div>
+      <details class="view"><summary>Table view</summary><div id="dis-table"></div></details>
+    </section>
+
+    <section class="m-sec" aria-labelledby="m-wrong">
+      <h2 id="m-wrong"><span class="tw">§5</span>Where I was wrong</h2>
+      <ol class="wrong" id="wrong"></ol>
+    </section>
+
+    <section class="m-sec" aria-labelledby="m-caught">
+      <h2 id="m-caught"><span class="tw">§6</span>How errors were caught</h2>
+      <ul class="caught" id="caught"></ul>
+    </section>
+
+    <section class="m-sec" aria-labelledby="m-src">
+      <h2 id="m-src"><span class="tw">§7</span>Sources</h2>
+      <p>Sources are public: the Reuters summit roundup via BFM Bourse (2018), AFP via L'info durable and Le Monde Informatique (2019), Le Moci (2020) and the DG Trésor press kit (2021). Each row links to its source. The 2018–2019 rows were coded by hand; the 2020 and 2021 rows were coded by the AI and then reviewed field by field. Region and origin country are looked up, not extracted; origin is the controlling group's country. Amounts and jobs are for the coded part of each announcement, which can be smaller than the headline total; the notes on each row say what else was announced.</p>
+      <p class="fine">Region outlines: IGN Admin Express (2018 edition) via the open france-geojson project, simplified for this page.</p>
+    </section>
+
+    <section class="m-sec" aria-labelledby="m-ai">
+      <h2 id="m-ai"><span class="tw">§8</span>AI use</h2>
+      <ul style="max-width:70ch">
+        <li><strong>Extraction.</strong> Prompt 1 ran on ChatGPT inside an n8n prototype (model not recorded). Prompts 2, 3 and 4 ran on Claude Opus 5.5, each run in a fresh, isolated chat with a frozen, versioned prompt.</li>
+        <li><strong>Build.</strong> Claude Code, with sub-agents for the numbers check and the quote checks, built this page, the scoring scripts and the assistant. The assistant runs on Claude Haiku 5.5 and gets every number from code over the dataset.</li>
+        <li><strong>Limits.</strong> No licensed database (Nexis) text went into any AI tool. Every coding rule, scope call and review ruling is Valen's.</li>
+      </ul>
+    </section>
+  </section>
+
+  <!-- ===== 04 ASK ===== -->
+  <section role="tabpanel" id="p-ask" aria-labelledby="t-ask" tabindex="-1" hidden>
     <div class="ask">
       <p style="margin:0 0 .6rem">Ask about the 49 announcements: counts, totals, which rows match, or what a coding term means. Numbers are computed by code over the dataset, not by the model. It won't predict outcomes or give investment advice.</p>
       <form id="ask-form">
-        <label class="mono muted" for="ask-q">Your question</label>
+        <label class="tw muted" for="ask-q" style="font-size:.78rem">Your question</label>
         <textarea id="ask-q" maxlength="500" placeholder="e.g. Which 2020 announcements were coded as firm?"></textarea>
         <button type="submit" id="ask-btn">Ask</button>
       </form>
       <p class="status" id="ask-status">Questions and answers are logged, without personal data, to check the assistant's accuracy.</p>
       <div class="thread" id="thread" aria-live="polite"></div>
     </div>
-  </section>
-
-  <section class="sec prose" aria-labelledby="meth">
-    <h2 id="meth">Method and sources</h2>
-    <p>Sources are public: the Reuters summit roundup via BFM Bourse (2018), AFP via L'info durable and Le Monde Informatique (2019), Le Moci (2020) and the DG Trésor press kit (2021). Each row links to its source. No licensed database text was put into an AI tool. The 2018–2019 rows were coded by hand; the 2020 and 2021 rows were coded by the AI and then reviewed field by field by Valen Cole. Region and origin country are looked up, not extracted. Amounts and jobs are for the coded part of each announcement, which can be smaller than the headline total; the notes on each row say what else was announced.</p>
-    <p>AI use: Claude (Anthropic) ran the extraction with frozen, versioned prompts in fresh sessions, and Claude Code helped build this page and its assistant. Every coding rule, scope call and review ruling is Valen's.</p>
   </section>
 
   <footer>
@@ -211,15 +396,26 @@
     </ul>
   </footer>
 </main>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+  <div class="d-head">
+    <span class="tw">Dossier · unplaced</span>
+    <div class="row-line"><h2 id="drawer-title">No fixed location</h2><button class="x" id="drawer-x" type="button">Close ✕</button></div>
+    <span class="muted" style="font-size:.88rem">Rows coded to several regions, to France as a whole, or with no region stated.</span>
+  </div>
+  <div class="d-body" id="drawer-body"></div>
+</aside>
 <div class="tip" id="tip" role="tooltip"></div>
 
 <script>
 /* ===== VALIDATION FIGURES: the single place to update after the numbers freeze.
-   Source: build/numbers/numbers_FROZEN.csv (frozen 2026-12-03; score.py + score_raw.py). */
+   Source: build/numbers/numbers_FROZEN.csv (frozen 2026-12-03; re-frozen 2026-12-04, no figure changed). */
 const VALIDATION = {
   status: "Figures frozen 3 Dec 2026; each one re-scored field by field against the saved AI output",
-  blind2019: { agree: 58, of: 72, passMark: 0.80, afterReview: { agree: 68, of: 72 } },
-  blind2021: { agree: 39, of: 45, note: "both prompt versions" },
+  tuning2018: { agree: 78, of: 99, afterReview: { agree: 87, of: 99 }, tuningRuns: "96, 99, 99", disagreements: 21, keyErrors: 12 },
+  blind2019: { agree: 58, of: 72, passMark: 0.80, afterReview: { agree: 68, of: 72 }, exBlank: { agree: 36, of: 50 } },
+  blind2021: { agree: 39, of: 45, note: "both prompt versions", exBlank: { agree: 29, of: 35 }, afterReview: { p3: [45, 45], p4: [44, 45] } },
   promptsIdentical: { agree: 192, of: 198 },
   blindRows: 13, blindFields: 117,
 };
@@ -233,30 +429,117 @@ const el = (tag, attrs = {}, ...kids) => {
   for (const c of kids) if (c != null) n.append(c);
   return n;
 };
+const SVGNS = "http://www.w3.org/2000/svg";
+const sv = (tag, attrs = {}) => { const n = document.createElementNS(SVGNS, tag); for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v); return n; };
 
-function renderValidation() {
-  document.getElementById("val-status").textContent = VALIDATION.status;
-  const v = VALIDATION;
-  const tiles = [
-    ["2019 blind test · raw", pct(v.blind2019.agree, v.blind2019.of),
-      `${v.blind2019.agree} of ${v.blind2019.of} fields matched the hand-coded answers. Pass mark of ${v.blind2019.passMark * 100}% set before any results.`],
-    ["2019 blind test · after review", pct(v.blind2019.afterReview.agree, v.blind2019.afterReview.of),
-      `${v.blind2019.afterReview.agree} of ${v.blind2019.afterReview.of} after each disagreement was checked against the source; most misses were in the hand-coded answers.`],
-    ["2021 blind rows · raw", pct(v.blind2021.agree, v.blind2021.of),
-      `${v.blind2021.agree} of ${v.blind2021.of} fields, same result for ${v.blind2021.note}.`],
-    ["Two prompt versions agree", pct(v.promptsIdentical.agree, v.promptsIdentical.of),
-      `${v.promptsIdentical.agree} of ${v.promptsIdentical.of} fields identical across all 22 rows from 2021.`],
-  ];
-  const box = document.getElementById("stats");
-  for (const [k, val, d] of tiles) box.append(el("div", { class: "stat" }, el("span", { class: "k", text: k }), el("span", { class: "v", text: val }), el("span", { class: "d", text: d })));
-  document.getElementById("val-notes").textContent =
-    `Raw scores compare the AI with the hand-coded answers exactly as they were locked; after-review scores count a field as right once the disagreement was settled against the codebook and the French text, and are reported alongside, never instead. ` +
-    `${v.blindRows} announcements (${v.blindFields} fields) were coded blind, before any AI output was seen. ` +
-    `Leaving out fields both sides left blank, agreement was 72.0% in 2019 (36 of 50) and 82.9% in 2021 (29 of 35); the raw figures above are the pre-registered headline. ` +
-    `The 2021 sample was hand-coded before either prompt ran; its comparison sheet was locked afterwards. The 2018 cohort was used to write and tune the rules, so it is not counted as a test.`;
+/* ===== TOOLTIP ===== */
+const tip = document.getElementById("tip");
+function showTip(e, text) { tip.textContent = text; tip.style.display = "block"; moveTip(e); }
+function moveTip(e) {
+  const r = e.target.getBoundingClientRect();
+  const x = e.clientX || (r.left + r.width / 2), y = e.clientY || r.top;
+  tip.style.left = Math.max(4, Math.min(x + 12, window.innerWidth - tip.offsetWidth - 8)) + "px";
+  tip.style.top = (y - tip.offsetHeight - 10 < 4 ? y + 18 : y - tip.offsetHeight - 10) + "px";
+}
+function hideTip() { tip.style.display = "none"; }
+window.addEventListener("scroll", hideTip, { passive: true });
+
+/* ===== TABS (hash-linked: #map #register #method #ask) ===== */
+const TABS = ["map", "register", "method", "ask"];
+function showTab(name, focus) {
+  if (!TABS.includes(name)) name = "map";
+  for (const t of TABS) {
+    const b = document.getElementById(`t-${t}`), p = document.getElementById(`p-${t}`);
+    const on = t === name;
+    b.setAttribute("aria-selected", String(on)); b.tabIndex = on ? 0 : -1; p.hidden = !on;
+  }
+  const filt = name === "map" || name === "register";
+  document.getElementById("filterbar").hidden = !filt;
+  document.getElementById("count-wrap").hidden = !filt;
+  if (typeof drawerOpen === "function" && drawerOpen()) closeDrawer();
+  if (focus) document.getElementById(`t-${name}`).focus();
+  if (location.hash.slice(1) !== name) history.replaceState(null, "", `#${name}`);
+  hideTip();
+}
+function initTabs() {
+  const list = document.querySelector('[role="tablist"]');
+  list.addEventListener("click", (e) => { const b = e.target.closest('[role="tab"]'); if (b) showTab(b.id.slice(2)); });
+  list.addEventListener("keydown", (e) => {
+    const i = TABS.indexOf(document.activeElement.id.slice(2)); if (i < 0) return;
+    let j = null;
+    if (e.key === "ArrowRight") j = (i + 1) % TABS.length; else if (e.key === "ArrowLeft") j = (i - 1 + TABS.length) % TABS.length;
+    else if (e.key === "Home") j = 0; else if (e.key === "End") j = TABS.length - 1;
+    if (j != null) { e.preventDefault(); showTab(TABS[j], true); }
+  });
+  window.addEventListener("hashchange", () => showTab(location.hash.slice(1)));
+  showTab(location.hash.slice(1));
 }
 
-/* ===== DISAGREEMENT CHART ===== */
+/* ===== METHOD (all figures from VALIDATION, i.e. numbers_FROZEN.csv) ===== */
+const V = VALIDATION;
+const TIMELINE = [
+  ["Aug 2026", "Framing", "One question chosen from a shortlist. A rubric chosen over a statistical model once the press kits were counted. A US-only scope rejected for a cross-year cohort."],
+  ["Sept–Oct", "Course fit and prototype", "Approved as the IS 3540 capstone. An n8n prototype labelled a conditional pledge as firm: the first recorded extraction error."],
+  ["20–21 Oct", "Sources", "The population fixed before any evidence was read; a fixed search protocol; Nexis Uni chosen over Factiva."],
+  ["12 Nov", "Population and scope", "Business France's list closed the gaps; scope set by its ownership-and-jobs definition."],
+  ["15 Nov", "Hand key", `2018 coded by hand. Prompt 2 matched ${V.tuning2018.agree} of ${V.tuning2018.of} fields, and most disagreements traced to the key. 2019 set aside as the test.`],
+  ["16–20 Nov", "Rules and tuning", `Key errors checked against the French text (${V.tuning2018.afterReview.agree} of ${V.tuning2018.afterReview.of} after review). Every open rule decided; Prompt 3 tuning runs on 2018 scored ${V.tuning2018.tuningRuns} of ${V.tuning2018.of}.`],
+  ["1–2 Dec", "Freeze", `Pass mark set before any results: ${V.blind2019.passMark * 100}% raw. Prompt 3 frozen.`],
+  ["2–3 Dec", "Blind test, 2019", `${V.blind2019.agree} of ${V.blind2019.of} (${pct(V.blind2019.agree, V.blind2019.of)}): a pass by one field. AI-first coding approved from 2020 on.`],
+  ["3 Dec", "2020 AI-first, Prompt 4", "2020 coded by the frozen Prompt 3 and reviewed; the rules from that review went into Prompt 4."],
+  ["3 Dec", "2021 unseen", `Both prompts matched ${V.blind2021.agree} of ${V.blind2021.of} fields on the blind rows. 49 rows coded; extraction closed for v1.`],
+  ["Next", "Outcomes", "Whether each project was built."],
+];
+const WRONG = [
+  ["My hand-coded key was ground truth.", `${V.tuning2018.keyErrors} of the ${V.tuning2018.disagreements} disagreements on 2018 traced to my key.`, "Disagreements settled against the French text only, and a separate blind test on 2019."],
+  ["A pass mark measured after reviewing the disagreements.", "A score taken after review can't fail.", `${V.blind2019.passMark * 100}% on the raw score, set before any adjudication.`],
+  ["99 of 99 on 2018 was enough to stop hand coding.", "2018 was the data the rules were tuned on; nothing had been tested on unseen text.", "One blind hand-coded test on 2019 first."],
+  ["The AI could take a raw article.", "The first 2019 run merged closely worded announcements.", "Splitting a source into announcements became its own step; input goes in as labelled blocks."],
+  ["Qualifiers record how reliable a figure is.", "I caught myself coding my own doubt.", "Qualifiers code the words only."],
+  ["Openings and inaugurations would count as conversions.", "They were never promises.", "Tagged COMPLETED_AT_ANNOUNCEMENT and kept out of the rate."],
+];
+const CAUGHT = [
+  ["Blind keys", `${V.blindRows} announcements (${V.blindFields} fields) were hand-coded before any AI output was seen, and the comparison sheets were locked.`],
+  ["Pass mark set in advance", `${V.blind2019.passMark * 100}% raw agreement, fixed before the 2019 results. Raw and after-review scores are always reported side by side.`],
+  ["Saved outputs re-scored by a script", "The saved AI outputs for 2019 and 2021 were re-scored field by field by a script, separately from the spreadsheet. It found the same misses."],
+  ["Quotes checked against the sources", "Every row carries the French sentence it was coded from, checked against the source text."],
+  ["Answer key built separately", "The assistant's test answers come from a separate script, not from the assistant's own code, and are signed off before any test run."],
+  ["Blank fields disclosed", "Agreement is also reported with the fields both sides left blank taken out, so empty matches can't flatter the score."],
+];
+function renderMethod() {
+  const tl = document.getElementById("timeline");
+  for (const [when, phase, what] of TIMELINE) {
+    tl.append(el("li", { class: when === "Next" ? "next" : "" }, el("span", { class: "when", text: `${when} · ${phase}` }), el("span", { text: what })));
+  }
+  const rungs = [
+    { step: "Step 1 · 2018 · tuning", sub: "11 announcements. The rules were written on these, so this is not a test.", big: pct(V.tuning2018.agree, V.tuning2018.of),
+      lines: [`${V.tuning2018.agree}/${V.tuning2018.of} raw (Prompt 2)`, `${V.tuning2018.afterReview.agree}/${V.tuning2018.afterReview.of} after review`, `Prompt 3 tuning runs: ${V.tuning2018.tuningRuns} of ${V.tuning2018.of}`] },
+    { step: "Step 2 · 2019 · blind", sub: `8 announcements, hand-coded before any AI output was seen. Pass mark ${V.blind2019.passMark * 100}% raw, set in advance.`, big: pct(V.blind2019.agree, V.blind2019.of), pass: true,
+      lines: [`${V.blind2019.agree}/${V.blind2019.of} raw: a pass by one field`, `${pct(V.blind2019.afterReview.agree, V.blind2019.afterReview.of)} after review (${V.blind2019.afterReview.agree}/${V.blind2019.afterReview.of})`, `${pct(V.blind2019.exBlank.agree, V.blind2019.exBlank.of)} leaving out fields both left blank (${V.blind2019.exBlank.agree}/${V.blind2019.exBlank.of})`] },
+    { step: "Step 3 · 2021 · unseen", sub: "5 blind announcements, hand-coded before either prompt ran.", big: pct(V.blind2021.agree, V.blind2021.of),
+      lines: [`${V.blind2021.agree}/${V.blind2021.of} raw, same for ${V.blind2021.note}`, `${pct(V.blind2021.exBlank.agree, V.blind2021.exBlank.of)} leaving out both-blank fields (${V.blind2021.exBlank.agree}/${V.blind2021.exBlank.of})`, `After review: Prompt 3 ${V.blind2021.afterReview.p3.join("/")}, Prompt 4 ${V.blind2021.afterReview.p4.join("/")}`] },
+  ];
+  const lad = document.getElementById("ladder");
+  for (const r of rungs) {
+    const box = el("div", { class: "in" }, el("span", { class: "step", text: r.step }),
+      el("span", { class: "big" }, r.big, el("small", { text: "raw" })));
+    if (r.pass) box.append(el("span", { class: "stamp-pass", text: "Passed" }));
+    box.append(el("span", { class: "sub", text: r.sub }), el("ul", {}, ...r.lines.map((t) => el("li", { text: t }))));
+    lad.append(el("div", { class: "rung" }, el("div", { class: "top hatch-bg" }), box));
+  }
+  document.getElementById("agree-line").textContent =
+    `Prompt 3 against Prompt 4, across all 22 rows of 2021: ${V.promptsIdentical.agree} of ${V.promptsIdentical.of} fields identical (${pct(V.promptsIdentical.agree, V.promptsIdentical.of)}). The rule changes between them touched only edge cases.`;
+  document.getElementById("val-status").textContent = V.status;
+  const w = document.getElementById("wrong");
+  for (const [b, c, f] of WRONG) w.append(el("li", {},
+    el("span", { class: "c" }, el("i", { text: "What I believed" }), b),
+    el("span", { class: "c" }, el("i", { text: "What changed it" }), c),
+    el("span", { class: "c fix" }, el("i", { text: "The fix" }), f)));
+  const cu = document.getElementById("caught");
+  for (const [t, d] of CAUGHT) cu.append(el("li", {}, el("b", { text: t }), d));
+}
+
+/* ===== DISAGREEMENT CHART (unchanged from v1) ===== */
 const SOURCES = [
   { key: "key", label: "Human key was wrong", color: "var(--s1)" },
   { key: "AI", label: "AI was wrong", color: "var(--s2)" },
@@ -267,7 +550,6 @@ const COHORTS = [
   { cohort: "2019", title: "2019 · 8 announcements", sub: "Blind test (Prompt 3)" },
   { cohort: "2021", title: "2021 · 5 announcements", sub: "Blind sample (Prompts 3 and 4)" },
 ];
-
 function renderChart(dis) {
   const legend = document.getElementById("legend");
   for (const s of SOURCES) legend.append(el("span", {}, el("i", { style: `background:${s.color}` }), s.label));
@@ -278,15 +560,6 @@ function renderChart(dis) {
   });
   const max = Math.max(...counts.map((c) => c.total));
   const bars = document.getElementById("bars");
-  const tip = document.getElementById("tip");
-  const show = (e, text) => { tip.textContent = text; tip.style.display = "block"; move(e); };
-  const move = (e) => {
-    const r = e.target.getBoundingClientRect();
-    const x = e.clientX ?? (r.left + r.width / 2), y = e.clientY ?? r.top;
-    tip.style.left = Math.min(x + 12, window.innerWidth - tip.offsetWidth - 8) + "px";
-    tip.style.top = (y - tip.offsetHeight - 10 < 4 ? y + 18 : y - tip.offsetHeight - 10) + "px";
-  };
-  const hide = () => { tip.style.display = "none"; };
   for (const c of counts) {
     const track = el("div", { class: "track", style: `width:calc(${(c.total / max) * 100}% - 3rem)` });
     for (const s of SOURCES) {
@@ -294,11 +567,11 @@ function renderChart(dis) {
       if (!n) continue;
       const text = `${c.title}: ${n} of ${c.total} disagreements (${s.label.toLowerCase()})`;
       const seg = el("div", { class: "seg", tabindex: "0", role: "img", "aria-label": text, style: `flex:${n} 1 0;background:${s.color}`, text: String(n) });
-      seg.addEventListener("mouseenter", (e) => show(e, text));
-      seg.addEventListener("mousemove", move);
-      seg.addEventListener("mouseleave", hide);
-      seg.addEventListener("focus", (e) => show(e, text));
-      seg.addEventListener("blur", hide);
+      seg.addEventListener("mouseenter", (e) => showTip(e, text));
+      seg.addEventListener("mousemove", moveTip);
+      seg.addEventListener("mouseleave", hideTip);
+      seg.addEventListener("focus", (e) => showTip(e, text));
+      seg.addEventListener("blur", hideTip);
       track.append(seg);
     }
     const line = el("div", { style: "display:flex;align-items:center" }, track, el("span", { class: "bar-total", text: `${c.total} total` }));
@@ -312,8 +585,8 @@ function renderChart(dis) {
     el("p", { class: "fine", text: "2021: the same six disagreements for both prompt versions. Raw disagreements, before review." }));
 }
 
-/* ===== PANEL ===== */
-let ROWS = [];
+/* ===== PANEL DATA + FILTERS (shared by the map and the register) ===== */
+let ROWS = [], SHOWN = [];
 const F = [
   { key: "edition", label: "Year" },
   { key: "in_scope", label: "In scope", fmt: (v) => (v === "Y" ? "Yes" : v === "N" ? "No" : v) },
@@ -331,20 +604,38 @@ function buildFilters() {
   const box = document.getElementById("filters");
   const search = el("input", { type: "search", id: "f-q", placeholder: "Company" });
   box.append(el("label", { for: "f-q" }, "Search", search));
-  search.addEventListener("input", renderRows);
+  search.addEventListener("input", applyFilters);
   for (const f of F) {
     const vals = new Set();
     for (const r of ROWS) (f.list ? r[f.key] : [r[f.key]]).forEach((v) => vals.add(v == null ? "" : String(v)));
     const sel = el("select", { id: `f-${f.key}` }, el("option", { value: "*", text: "All" }));
     for (const v of [...vals].sort()) sel.append(el("option", { value: v, text: v === "" ? "(not stated)" : (f.fmt ? f.fmt(v) : v) }));
-    sel.addEventListener("change", renderRows);
+    sel.addEventListener("change", applyFilters);
     box.append(el("label", { for: `f-${f.key}` }, f.label, sel));
   }
   document.getElementById("reset").addEventListener("click", () => {
-    search.value = ""; for (const f of F) document.getElementById(`f-${f.key}`).value = "*"; renderRows();
+    search.value = ""; for (const f of F) document.getElementById(`f-${f.key}`).value = "*"; applyFilters();
   });
+  if (window.matchMedia("(min-width: 60rem)").matches) document.getElementById("filterbar").open = true;
 }
 
+function applyFilters() {
+  const qtxt = document.getElementById("f-q").value.trim().toLowerCase();
+  const active = F.map((f) => [f, document.getElementById(`f-${f.key}`).value]).filter(([, v]) => v !== "*");
+  SHOWN = ROWS.filter((r) => (!qtxt || r.company.toLowerCase().includes(qtxt)) && active.every(([f, v]) => {
+    if (f.list) return v === "" ? !r[f.key].length : r[f.key].includes(v);
+    return (r[f.key] == null ? "" : String(r[f.key])) === v;
+  }));
+  const n = active.length + (qtxt ? 1 : 0);
+  const on = document.getElementById("f-on"); on.hidden = !n; on.textContent = `${n} on`;
+  document.getElementById("f-q").parentElement.classList.toggle("active", !!qtxt);
+  for (const f of F) { const s = document.getElementById(`f-${f.key}`); s.parentElement.classList.toggle("active", s.value !== "*"); }
+  document.getElementById("count").textContent = `${SHOWN.length} of ${ROWS.length} announcements shown`;
+  document.getElementById("rows").replaceChildren(...SHOWN.map(rowCard));
+  paintMap(); renderDossier(); if (drawerOpen()) renderDrawer();
+}
+
+/* ===== FILE CARD: quote + provenance first, full coding below ===== */
 function rowCard(r) {
   const verified = (r.quote_status || "").startsWith("verbatim");
   const pending = (r.quote_status || "").startsWith("quote pending");
@@ -355,11 +646,16 @@ function rowCard(r) {
   const q = r.quotes || {};
   const parts = [...new Set([q.amount, q.jobs, q.commitment, ...(q.other || [])].filter(Boolean))];
   const body = el("div", { class: "r-body" });
-  if (parts.length) for (const p of parts) body.append(el("blockquote", { class: "q", lang: "fr", text: p }));
-  body.append(el("p", { style: "margin:.6rem 0 0" },
-    el("span", { class: `badge ${verified ? "ok" : "unv"}`, text: verified ? "Quote checked against source" : pending ? "Quote pending" : "Quote from coder notes, not yet checked against source" })));
+  for (const p of parts) body.append(el("blockquote", { class: "q", lang: "fr", text: p }));
+  const addTo = (dl, k, v) => { if (v == null || v === "") v = "—"; dl.append(el("dt", { text: k }), el("dd", {}, v)); };
+  const prov = el("dl", { class: "kv" });
+  addTo(prov, "Source", r.source_url ? el("span", { class: "src" }, el("a", { href: r.source_url, target: "_blank", rel: "noopener", text: r.source_name || "Source" })) : r.source_name);
+  for (const a of r.additional_sources || []) addTo(prov, "Also", el("span", { class: "src" }, el("a", { href: a.url, target: "_blank", rel: "noopener", text: a.name })));
+  addTo(prov, "Coded by", r.provenance);
+  addTo(prov, "Quote", el("span", { class: `badge ${verified ? "ok" : "unv"}`, text: verified ? "Checked against source" : pending ? "Quote pending" : "Not yet checked against source" }));
+  body.append(el("div", { class: "prov" }, el("span", { class: "tw", text: "Provenance" }), prov));
   const dl = el("dl", { class: "kv" });
-  const add = (k, v) => { if (v == null || v === "") v = "—"; dl.append(el("dt", { text: k }), el("dd", {}, v)); };
+  const add = (k, v) => addTo(dl, k, v);
   add("Summit", `${r.edition} (${r.summit_date})`);
   add("Origin (looked up)", r.origin_country);
   add("Project type", r.project_type);
@@ -372,34 +668,176 @@ function rowCard(r) {
   add("Commitment", r.commitment);
   if (r.tags && r.tags.length) add("Tags", el("span", { class: "tagrow" }, ...r.tags.map((t) => el("span", { class: "badge", text: t }))));
   if (r.linked_to) add("Linked to", r.linked_to.startsWith("C-") ? `${r.linked_to} (candidate project, not in this panel)` : r.linked_to);
-  add("Coded by", r.provenance);
-  add("Source", r.source_url ? el("span", { class: "src" }, el("a", { href: r.source_url, target: "_blank", rel: "noopener", text: r.source_name || "Source" })) : r.source_name);
   add("Coder notes", r.coder_notes);
-  body.append(dl);
+  body.append(el("details", { class: "more" }, el("summary", { text: "Full coding" }), dl));
   return el("details", { class: "row" }, sum, body);
 }
 
-function renderRows() {
-  const qtxt = document.getElementById("f-q").value.trim().toLowerCase();
-  const active = F.map((f) => [f, document.getElementById(`f-${f.key}`).value]).filter(([, v]) => v !== "*");
-  const shown = ROWS.filter((r) => (!qtxt || r.company.toLowerCase().includes(qtxt)) && active.every(([f, v]) => {
-    if (f.list) return v === "" ? !r[f.key].length : r[f.key].includes(v);
-    return (r[f.key] == null ? "" : String(r[f.key])) === v;
-  }));
-  const box = document.getElementById("rows");
-  box.replaceChildren(...shown.map(rowCard));
-  document.getElementById("count").textContent = `${shown.length} of ${ROWS.length} announcements shown`;
+/* ===== MAP ===== */
+const NOFIX = [["Multiple regions", "Multiple regions"], ["National / unspecified", "National / unspecified"], ["not stated", "Region not stated"]];
+const isNoFix = (reg) => NOFIX.some(([k]) => k === reg);
+let GEO = null, SEL = null;
+const LEVELS = [[0, "None"], [1, "1"], [3, "2–3"], [9, "4–9"], [Infinity, "10+"]]; // [max count, label]
+const level = (n) => LEVELS.findIndex(([max]) => n <= max);
+
+function hatchDefs(svg) {
+  const defs = sv("defs");
+  const mk = (id, gap, cross, w) => {
+    const p = sv("pattern", { id, width: gap, height: gap, patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)", class: "hp" });
+    p.append(sv("line", { x1: 0, y1: 0, x2: 0, y2: gap, "stroke-width": w }));
+    if (cross) p.append(sv("line", { x1: 0, y1: 0, x2: gap, y2: 0, "stroke-width": w }));
+    defs.append(p);
+  };
+  mk("h1", 14, false, 1.6); mk("h2", 8, false, 1.6); mk("h3", 8, true, 1.5); mk("h4", 4.5, true, 1.6);
+  mk("hs", 6, false, 1.3);
+  svg.append(defs);
+}
+function swatch(lv) {
+  const s = sv("svg", { class: "sw", viewBox: "0 0 22 15", "aria-hidden": "true" });
+  s.append(sv("rect", { width: 22, height: 15, fill: "var(--paper)" }));
+  if (lv) s.append(sv("rect", { width: 22, height: 15, fill: `url(#h${lv})` }));
+  return s;
+}
+function buildMap(geo) {
+  GEO = geo;
+  const svg = document.getElementById("cfmap");
+  svg.setAttribute("viewBox", `-12 -12 ${geo.w + 44} ${geo.h + 48}`);
+  hatchDefs(svg);
+  const all = Object.values(geo.regions).map((r) => r.d).join("");
+  svg.append(sv("path", { class: "shadow", d: all, transform: "translate(22,30)" }));
+  svg.append(sv("path", { class: "thick", d: all, transform: "translate(0,9)" }));
+  svg.append(sv("path", { class: "face", d: all }));
+  const labels = sv("g");
+  for (const [name, r] of Object.entries(geo.regions)) {
+    const g = sv("g", { class: "region", tabindex: "0", role: "button", "data-r": name });
+    g.append(sv("path", { class: "base", d: r.d }), sv("path", { class: "ink", d: r.d, fill: "none" }));
+    g.addEventListener("click", () => select(name));
+    g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(name); } });
+    g.addEventListener("mouseenter", (e) => showTip(e, regionText(name)));
+    g.addEventListener("mousemove", moveTip);
+    g.addEventListener("mouseleave", hideTip);
+    g.addEventListener("focus", (e) => showTip(e, regionText(name)));
+    g.addEventListener("blur", hideTip);
+    svg.append(g);
+    const lb = sv("g", { class: "lbl", "data-l": name, transform: `translate(${r.cx},${r.cy})` });
+    lb.append(sv("rect", { x: -18, y: -16, width: 36, height: 32 }), sv("text", {}));
+    labels.append(lb);
+  }
+  svg.append(labels);
+  const key = document.getElementById("key");
+  key.append(el("span", { class: "muted", text: "Announcements:" }));
+  for (let i = 0; i < LEVELS.length; i++) key.append(el("span", {}, swatch(i), LEVELS[i][1]));
+  document.getElementById("nofix-btn").addEventListener("click", openDrawer);
+}
+const countIn = (name) => SHOWN.filter((r) => r.region === name).length;
+const regionText = (name) => { const n = countIn(name); return `${name} · ${n} announcement${n === 1 ? "" : "s"}`; };
+function paintMap() {
+  document.getElementById("nofix-n").textContent = String(SHOWN.filter((r) => isNoFix(r.region)).length);
+  if (!GEO) return;
+  for (const g of document.querySelectorAll("#cfmap .region")) {
+    const name = g.dataset.r, n = countIn(name), lv = level(n);
+    g.querySelector(".ink").setAttribute("fill", lv ? `url(#h${lv})` : "none");
+    g.setAttribute("aria-label", regionText(name));
+    g.classList.toggle("sel", SEL === name);
+    g.setAttribute("aria-pressed", String(SEL === name));
+  }
+  for (const lb of document.querySelectorAll("#cfmap .lbl")) {
+    const n = countIn(lb.dataset.l), rect = lb.querySelector("rect");
+    lb.style.display = n ? "" : "none";
+    lb.querySelector("text").textContent = String(n);
+    rect.setAttribute("x", n > 9 ? -24 : -18); rect.setAttribute("width", n > 9 ? 48 : 36);
+  }
+}
+function select(name) {
+  SEL = name; paintMap(); renderDossier();
+  if (!window.matchMedia("(min-width: 56rem)").matches) document.getElementById("dossier").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+function renderDossier() {
+  const box = document.getElementById("dossier");
+  const regionNames = GEO ? Object.keys(GEO.regions) : [...new Set(ROWS.map((r) => r.region).filter((r) => r && !isNoFix(r)))];
+  if (!SEL) {
+    const names = regionNames.sort((a, b) => countIn(b) - countIn(a) || a.localeCompare(b, "fr"));
+    const list = el("ul", { class: "index" });
+    for (const name of names) {
+      const n = countIn(name);
+      const b = el("button", { type: "button" }, swatch(level(n)), el("span", { text: name }), el("span", { class: "c", text: String(n) }));
+      if (!n) b.setAttribute("data-zero", "");
+      b.addEventListener("click", () => select(name));
+      list.append(el("li", {}, b));
+    }
+    const nf = SHOWN.filter((r) => isNoFix(r.region)).length;
+    const b = el("button", { type: "button", "aria-haspopup": "dialog" }, swatch(0), el("span", { text: "No fixed location" }), el("span", { class: "c", text: String(nf) }));
+    b.addEventListener("click", openDrawer);
+    list.append(el("li", {}, b));
+    box.replaceChildren(
+      el("div", { class: "d-head" }, el("span", { class: "tw", text: "Dossier · index" }),
+        el("div", { class: "row-line" }, el("h2", { text: "All regions" }), el("span", { class: "d-stamp", text: `${SHOWN.length} files` }))),
+      el("div", { class: "d-body" }, list));
+    return;
+  }
+  const rows = SHOWN.filter((r) => r.region === SEL);
+  const back = el("button", { class: "x", type: "button", text: "← Index" });
+  back.addEventListener("click", () => { SEL = null; paintMap(); renderDossier(); });
+  const body = el("div", { class: "d-body" });
+  if (rows.length) body.append(el("div", { class: "rows" }, ...rows.map(rowCard)));
+  else body.append(el("p", { class: "d-empty", text: ROWS.some((r) => r.region === SEL)
+    ? "No file matches the current filters."
+    : "No announcement is coded to this region. Rows with sites in several regions are under No fixed location." }));
+  box.replaceChildren(
+    el("div", { class: "d-head" }, el("span", { class: "tw", text: "Dossier · region" }),
+      el("div", { class: "row-line" }, el("h2", { text: SEL }), back),
+      el("span", { class: "d-stamp", text: `${rows.length} file${rows.length === 1 ? "" : "s"}` })),
+    body);
 }
 
-/* ===== ASSISTANT ===== */
-const history = [];
+/* ===== NO FIXED LOCATION DRAWER ===== */
+let drawerReturn = null;
+const drawerOpen = () => !document.getElementById("drawer").hidden;
+function renderDrawer() {
+  const body = document.getElementById("drawer-body");
+  body.replaceChildren();
+  for (const [k, label] of NOFIX) {
+    const rows = SHOWN.filter((r) => r.region === k);
+    body.append(el("h3", { text: `${label} · ${rows.length}` }));
+    body.append(rows.length ? el("div", { class: "rows" }, ...rows.map(rowCard)) : el("p", { class: "muted", text: "None with the current filters." }));
+  }
+}
+function openDrawer() {
+  drawerReturn = document.activeElement;
+  const d = document.getElementById("drawer");
+  renderDrawer(); d.hidden = false; document.getElementById("scrim").hidden = false; hideTip();
+  requestAnimationFrame(() => requestAnimationFrame(() => d.classList.add("open")));
+  document.getElementById("drawer-x").focus();
+}
+function closeDrawer() {
+  const d = document.getElementById("drawer");
+  d.classList.remove("open"); document.getElementById("scrim").hidden = true;
+  setTimeout(() => { d.hidden = true; }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 220);
+  if (drawerReturn && drawerReturn.focus) drawerReturn.focus();
+}
+document.getElementById("drawer-x").addEventListener("click", closeDrawer);
+document.getElementById("scrim").addEventListener("click", closeDrawer);
+document.addEventListener("keydown", (e) => {
+  if (!drawerOpen()) return;
+  if (e.key === "Escape") { closeDrawer(); return; }
+  if (e.key === "Tab") { // keep focus inside the drawer
+    const f = [...document.getElementById("drawer").querySelectorAll('button, a[href], summary')].filter((n) => n.offsetParent !== null);
+    if (!f.length) return;
+    const first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+});
+
+/* ===== ASSISTANT (behaviour unchanged) ===== */
+const chat = [];
 function initAssistant() {
   const form = document.getElementById("ask-form"), q = document.getElementById("ask-q"),
         btn = document.getElementById("ask-btn"), status = document.getElementById("ask-status"),
         thread = document.getElementById("thread");
   const offline = (msg) => {
     btn.disabled = true; q.disabled = true;
-    status.textContent = msg || "The assistant is offline right now. The panel above works without it.";
+    status.textContent = msg || "The assistant is offline right now. The map and register work without it.";
   };
   fetch("/api/ask", { method: "GET" }).then((r) => r.ok ? r.json() : null).then((j) => { if (!j || !j.online) offline(); }).catch(() => offline());
   form.addEventListener("submit", async (e) => {
@@ -411,7 +849,7 @@ function initAssistant() {
     const pending = el("div", { class: "msg bot muted", text: "Looking it up…" });
     thread.append(pending);
     try {
-      const res = await fetch("/api/ask", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ question, history: history.slice(-8) }) });
+      const res = await fetch("/api/ask", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ question, history: chat.slice(-8) }) });
       const j = await res.json().catch(() => ({}));
       if (j.offline) { pending.remove(); offline(j.message); return; }
       if (!res.ok || !j.answer) { pending.className = "msg err"; pending.textContent = j.error || "The assistant couldn't answer just now."; return; }
@@ -420,10 +858,10 @@ function initAssistant() {
         thread.append(el("details", { class: "qrun" }, el("summary", { text: `Queries run (${j.tools.length})` }),
           el("pre", { text: j.tools.map((t) => `${t.name}(${JSON.stringify(t.input)})${t.is_error ? "  → rejected" : ""}`).join("\n") })));
       }
-      history.push({ role: "user", content: question }, { role: "assistant", content: j.answer });
+      chat.push({ role: "user", content: question }, { role: "assistant", content: j.answer });
       q.value = "";
     } catch {
-      pending.className = "msg err"; pending.textContent = "The assistant couldn't be reached. The panel above still works.";
+      pending.className = "msg err"; pending.textContent = "The assistant couldn't be reached. The map and register still work.";
     } finally {
       if (!q.disabled) btn.disabled = false;
     }
@@ -431,11 +869,23 @@ function initAssistant() {
 }
 
 /* ===== BOOT ===== */
-renderValidation();
+initTabs();
+renderMethod();
 initAssistant();
-Promise.all([fetch("data/panel.json").then((r) => r.json()), fetch("data/disagreements.json").then((r) => r.json())])
-  .then(([panel, dis]) => { ROWS = panel; renderChart(dis); buildFilters(); renderRows(); })
-  .catch(() => { document.getElementById("rows").textContent = "The data didn't load. Please refresh the page."; });
+Promise.all([
+  fetch("data/panel.json").then((r) => r.json()),
+  fetch("data/disagreements.json").then((r) => r.json()),
+  fetch("data/france-regions.json").then((r) => r.json()).catch(() => null),
+]).then(([panel, dis, geo]) => {
+  ROWS = panel; SHOWN = panel;
+  document.getElementById("file-count").textContent = `${panel.length} announcements`;
+  renderChart(dis);
+  if (geo) buildMap(geo);
+  else document.querySelector(".map-stage").prepend(el("p", { class: "d-empty", text: "The map outline didn't load; the region index still works." }));
+  buildFilters(); applyFilters();
+}).catch(() => {
+  document.getElementById("dossier").textContent = "The data didn't load. Please refresh the page.";
+});
 </script>
 <script src="/assets/mode.js"></script>
 </body>
