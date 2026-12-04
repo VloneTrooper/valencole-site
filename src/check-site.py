@@ -109,7 +109,7 @@ def main():
     # ------------------------------------------------------------ links
     checked = 0
     for p in ROOT.rglob("*.html"):
-        if any(part in {".git", "node_modules"} for part in p.parts):
+        if any(part in {".git", "node_modules", ".netlify"} for part in p.parts):
             continue
         for link in re.findall(r'(?:href|src)="([^"]+)"', p.read_text(encoding="utf-8")):
             if link.startswith(("http", "mailto:", "tel:", "#", "data:")):
@@ -127,13 +127,14 @@ def main():
 
     # ------------------------------------------------------------ unlisted pages stay unlisted
     for path, label in [(ROOT / "ops" / "index.html", "/ops/"),
-                        (ROOT / "demos" / "jerry" / "index.html", "/demos/jerry/")]:
+                        (ROOT / "demos" / "jerry" / "index.html", "/demos/jerry/"),
+                        (ROOT / "projects" / "choose-france" / "index.html", "/projects/choose-france/")]:
         if path.exists() and "noindex" not in path.read_text(encoding="utf-8"):
             fail(f"{label} is missing its noindex meta tag")
     rt = ROOT / "robots.txt"
     if rt.exists():
         r = rt.read_text(encoding="utf-8")
-        for d in ("/demos/", "/ops/"):
+        for d in ("/demos/", "/ops/", "/projects/choose-france/"):
             if d not in r:
                 fail(f"robots.txt no longer disallows {d}")
 
