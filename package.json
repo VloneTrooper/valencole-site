@@ -1,0 +1,13 @@
+{
+  "name": "valencole-site",
+  "private": true,
+  "type": "module",
+  "description": "Static site; package.json only exists for the Netlify function dependencies.",
+  "scripts": {
+    "test": "node --test tests/assistant.test.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
+    "@netlify/blobs": "^11.1.12"
+  }
+}

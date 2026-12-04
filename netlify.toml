@@ -15,3 +15,10 @@
   for = "/*.html"
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
+
+# Serverless function for the Choose France panel assistant (/api/ask).
+# Netlify installs package.json dependencies during the deploy, even with no build command;
+# esbuild bundles each function with its node_modules and the panel JSON it imports.
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
