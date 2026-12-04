@@ -681,7 +681,7 @@ function rowCard(r) {
 }
 
 /* ===== MAP ===== */
-const NOFIX = [["Multiple regions", "Multiple regions"], ["National / unspecified", "National / unspecified"], ["not stated", "Region not stated"]];
+const NOFIX = [["Multiple regions", "Multiple regions"], ["National / unspecified", "National / unspecified"]];
 const isNoFix = (reg) => NOFIX.some(([k]) => k === reg);
 let GEO = null, SEL = null;
 const LEVELS = [[0, "None"], [1, "1"], [3, "2–3"], [9, "4–9"], [Infinity, "10+"]]; // [max count, label]
